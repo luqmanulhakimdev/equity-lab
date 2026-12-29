@@ -299,20 +299,22 @@
   color: var(--color-navy);
 }
 
-.btn--light:hover {
-  background: #f1f5f9;
+.btn--light:hover:not(:disabled) {
+  background: #e2e8f0;
   border-color: #ffffff;
+  color: var(--color-navy);
 }
 
 .btn--ghost-light {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
 }
 
-.btn--ghost-light:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.4);
+.btn--ghost-light:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
 }
 
 .btn--sm {

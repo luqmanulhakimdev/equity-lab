@@ -1,53 +1,55 @@
-# Equity Lab — Akademi Saham & Pasar Modal Indonesia
+# Equity Lab — Indonesian Stock Market & Investing Academy
 
-**Equity Lab** adalah platform edukasi pasar modal Indonesia modern bergaya *online course* yang dirancang untuk membantu investor ritel pemula hingga menengah memahami saham, analisis fundamental, analisis teknikal, strategi investasi, dan istilah Bursa Efek Indonesia (BEI) secara terstruktur.
+**Equity Lab** is a modern, interactive online learning platform designed to help retail investors—from complete beginners to intermediate practitioners—master Indonesian equities, fundamental and technical analysis, investing methodologies, and Indonesia Stock Exchange (IDX / BEI) market terminology.
+
+Live Demo: **https://luqmanulhakimdev.github.io/equity-lab/**
 
 ---
 
-## Fitur Utama
+## Key Features
 
-### 1. Dashboard Landing Page (`/`)
-- **Pengenalan Dasar Saham**: Penjelasan konsep kepemilikan bisnis, *Capital Gain*, dan dividen tunai.
-- **Pantauan Live IHSG (`IDX:COMPOSITE`)**: Widget interaktif TradingView dengan mode **Ringkas (Area)** & **Candlestick** serta filter rentang waktu resmi (`1D`, `1M`, `3M`, `1Y`, `5Y`, `ALL`).
-- **Simulasi Efek Compounding Interaktif**: Bandingkan hasil menabung rutin (~2%/tahun) melawan investasi saham jangka panjang dengan slider nominal bulanan, durasi tahun, dan asumsi imbal hasil.
-- **Roadmap 4 Langkah Pemula**: Panduan berurutan mulai dari menyiapkan dana dingin, membuka RDN di sekuritas OJK, mempelajari analisis, hingga eksekusi disiplin.
-- **Parallax Scroll & Pop-Out Animations**: Efek scroll parallax ringan pada latar hero/CTA dan animasi *pop-out* saat elemen masuk layar.
+### 1. Landing Page Dashboard (`/`)
+- **Equity Fundamentals Overview**: Clear breakdown of business ownership, capital gains, and cash dividends.
+- **Live IHSG (`IDX:COMPOSITE`) Chart**: Interactive TradingView widget supporting both **Overview (Area)** and **Candlestick** views with compatible timeframe presets (`1D`, `1M`, `3M`, `1Y`, `5Y`, `ALL`).
+- **Interactive Compounding Simulator**: Real-time comparison between regular bank savings (~2%/year) and long-term stock investing with adjustable monthly contributions, time horizon, and expected annual return.
+- **4-Step Beginner Onboarding Roadmap**: Actionable progression from setting aside idle funds and opening an OJK-licensed RDN account to research-backed execution.
+- **Parallax Scroll & Pop-Out Motion**: GPU-composited parallax layers and `IntersectionObserver`-driven pop-out scroll reveals (automatically respecting `prefers-reduced-motion`).
 
-### 2. Pasar Live IDX (`/market`)
-- **Ringkasan Penggerak Pasar IDX**: Widget TradingView Hotlists (`exchange: "IDX"`) untuk melihat *Top Gainer*, *Top Loser*, dan saham paling aktif harian.
-- **Screener Saham Indonesia**: Widget TradingView Screener (`market: "indonesia"`) dilengkapi tombol filter cepat (**Top Volume / Aktif**, **Top Market Cap**, **Top Gainer**, **Top Loser**, **Dividen Tinggi**).
-- **Panduan Membaca Penggerak Pasar**: Edukasi singkat agar pemula memahami konteks likuiditas dan tidak terjebak FOMO.
+### 2. Live IDX Market Movers (`/market`)
+- **IDX Market Movers Hotlist**: Live TradingView Hotlists widget (`exchange: "IDX"`) tracking daily **Top Gainers**, **Top Losers**, and **Most Active** stocks with mini charts.
+- **Indonesia Stock Screener**: Live TradingView Screener (`market: "indonesia"`) with quick filter presets (**Top Volume / Active**, **Top Market Cap**, **Top Gainers**, **Top Losers**, **High Dividend**).
+- **Beginner Interpretation Guide**: Concise guidance on evaluating liquidity and avoiding FOMO traps when reading daily movers.
 
-### 3. Kurikulum Terstruktur (`/curriculum` & `/curriculum/:trackId`)
-- **Tampilan Katalog Kelas → Detail Step-by-Step**: Menampilkan 4 kelas utama (*Fondasi Saham & Mekanisme BEI*, *Analisis Fundamental & Laporan Keuangan*, *Analisis Teknikal & Struktur Tren*, *Manajemen Risiko & Psikologi Pasar*).
-- **Bahasa Orang Awam, Cerita & Analogi**: Setiap step dilengkapi penjelasan sederhana, cerita/analogi sehari-hari, serta ilustrasi SVG animasi kontekstual.
-- **Pelacak Progres Lokal**: Progres penyelesaian step tampil khusus di halaman Kurikulum dan tersimpan otomatis di `localStorage`.
+### 3. Structured Curriculum (`/curriculum` & `/curriculum/:trackId`)
+- **Course Catalog → Interactive Step-by-Step Detail**: Four structured courses (*Stock Foundations & IDX Mechanics*, *Fundamental Analysis & Financial Statements*, *Technical Analysis & Trend Structure*, *Risk Management & Market Psychology*).
+- **Everyday Language, Stories & Analogies**: Every lesson includes plain-language explanations, relatable real-world analogies, and custom animated SVG illustrations.
+- **Persistent Progress Tracking**: Curriculum progress is displayed exclusively on the Curriculum page and persisted locally via `localStorage`.
 
-### 4. Strategi & Metode Investasi (`/methods` & `/methods/:slug`)
-Dibagi ke dalam 2 kategori besar dengan halaman detail tersendiri (lengkap dengan **Kelebihan**, **Kekurangan**, **Tips Praktis**, dan **Contoh Kasus BEI**):
-- **Empat Strategi Utama (Filosofi Investasi)**:
+### 4. Investing Strategies & Execution Methods (`/methods` & `/methods/:slug`)
+Organized into two distinct pillars, each opening a dedicated detail page complete with **Pros**, **Cons**, **Practical Tips**, and **IDX Case Examples**:
+- **Four Core Strategies (Investing Philosophy)**:
   1. `Value Investing` (`/methods/value-investing`)
   2. `Growth Investing` (`/methods/growth-investing`)
   3. `Dividend (Income) Investing` (`/methods/dividend-investing`)
   4. `Index / Passive Investing` (`/methods/index-investing`)
-- **Empat Metode Eksekusi (Cara & Waktu Beli)**:
+- **Four Execution Methods (How & When to Buy)**:
   1. `Dollar-Cost Averaging (DCA)` (`/methods/dollar-cost-averaging`)
   2. `Lump Sum` (`/methods/lump-sum`)
   3. `Buy on Weakness (BoW)` (`/methods/buy-on-weakness`)
   4. `Buy on Breakout (BoB)` (`/methods/buy-on-breakout`)
 
-### 5. Lab Analisis Emiten (`/analysis-lab`)
-- **Fundamental**: Tabel rasio utama (`PER`, `PBV`, `ROE`, `DER`, `Dividend Yield`) + **Kalkulator Valuasi Cepat** (`PER` & `PBV`).
-- **Teknikal**: Grafik interaktif (toggle `MA 20`, `Support & Resistance`, `Volume`), **10 Chart Pattern Klasik** lengkap dengan diagram vektor & filter sinyal (`Bullish`, `Bearish`, `Netral`), serta **10 Istilah Kunci Teknikal** (`Support`, `Resistance`, `Pullback`, `Overbought`, `Oversold`, `Candlestick`, `Volume`, `Gap`, `Breakout`, `Trendline`).
-- **Mekanisme BEI**: Aturan lot, sesi perdagangan, penyelesaian `T+2`, `Cum/Ex Date`, serta `ARA/ARB`.
+### 5. Equity Analysis Lab (`/analysis-lab`)
+- **Fundamental**: Key valuation ratio reference (`PER`, `PBV`, `ROE`, `DER`, `Dividend Yield`) paired with an interactive **Quick Valuation Calculator** (`PER` & `PBV`).
+- **Technical**: Interactive sample price chart (`MA 20`, `Support & Resistance`, `Volume` toggles), **10 Classic Chart Patterns** with clean vector diagrams and signal filters (`Bullish`, `Bearish`, `Neutral`), plus **10 Essential Technical Terms** (`Support`, `Resistance`, `Pullback`, `Overbought`, `Oversold`, `Candlestick`, `Volume`, `Gap`, `Breakout`, `Trendline`).
+- **IDX Mechanics**: Lot sizing, trading sessions, `T+2` settlement, `Cum/Ex Date` rules, and `ARA/ARB` limits.
 
-### 6. Kamus Istilah Bursa (`/glossary`)
-- Berisi **68 istilah pasar modal** lengkap dengan pencarian real-time, filter 6 kategori (*Dasar & Pasar*, *Order & Transaksi*, *Istilah Retail & Bursa*, *Fundamental*, *Teknikal*, *Aksi Korporasi*), dan tag risiko.
-- Mencakup istilah resmi maupun bahasa harian ritel seperti `IHSG`, `Bull/Bear Market`, `IPO`, `HAKA`, `HAKI`, `Saham Konglo`, `Saham Gorengan`, `HSC`, `Warrant`, `Porto`, `P&L`, `Match`, `Pending`, `Active Order`, `GTC`, `GFD`, `Amend`, `Stop Loss`, `Take Profit`, `Leverage`, `Day Trade`, `Trading Limit`, `Bid`, `Ask`, `Freq`, `DCA`, dan `Compounding Interest`.
+### 6. Capital Market Glossary (`/glossary`)
+- **68 Comprehensive Terms** with real-time search, 6 category filters (*Basics & Market*, *Orders & Execution*, *Retail & Slang*, *Fundamental*, *Technical*, *Corporate Actions*), and risk/strategy badges.
+- Covers both official exchange terminology and everyday Indonesian retail lingo (`IHSG`, `Bull/Bear Market`, `IPO`, `HAKA`, `HAKI`, `Saham Konglo`, `Saham Gorengan`, `HSC`, `Warrant`, `Porto`, `P&L`, `Match`, `Pending`, `Active Order`, `GTC`, `GFD`, `Amend`, `Stop Loss`, `Take Profit`, `Leverage`, `Day Trade`, `Trading Limit`, `Bid`, `Ask`, `Freq`, `DCA`, `Compounding Interest`, and more).
 
-### 7. Bilingual Penuh (`ID | EN`) & URL Slug Persisten
-- Switcher bahasa **`ID | EN`** di header menerjemahkan 100% teks antarmuka, materi kelas, analogi, metode, chart pattern, kamus istilah, hingga locale widget TradingView.
-- Routing berbasis URL slug (`History API`) menjaga halaman aktif tetap sama saat browser di-reload dan mendukung tombol Back/Forward.
+### 7. Full Bilingual Support (`ID | EN`) & Persistent URL Routing
+- Instant **Indonesian / English** switcher (`ID | EN`) in the header translating 100% of UI strings, course lessons, analogies, methods, chart patterns, glossary entries, and TradingView widget locales.
+- Client-side **History API slug routing** preserves the active view on browser reload and supports native Back/Forward navigation.
 
 ---
 
@@ -57,51 +59,52 @@ Dibagi ke dalam 2 kategori besar dengan halaman detail tersendiri (lengkap denga
 - **Build Tool**: Vite 6
 - **Styling**: Tailwind CSS v4 + Custom CSS Design Tokens (`Plus Jakarta Sans` & `JetBrains Mono`)
 - **Icons**: Lucide React
-- **Live Market Data**: TradingView Embed Widgets (`IDX:COMPOSITE`, `IDX` Hotlists & Indonesia Screener)
+- **Live Market Widgets**: TradingView Embeds (`IDX:COMPOSITE`, `IDX` Hotlists & Indonesia Screener)
 - **CI/CD**: GitHub Actions → GitHub Pages
 
 ---
 
-## Struktur Proyek
+## Project Structure
 
 ```text
 equity-lab/
 ├── .github/
 │   └── workflows/
-│       └── deploy-pages.yml      # GitHub Actions auto-deploy ke GitHub Pages
+│       └── deploy-pages.yml      # GitHub Actions workflow for GitHub Pages
 ├── public/
 │   └── assets/
-│       └── equity-lab-icon.svg   # Favicon SVG transparan
+│       └── equity-lab-icon.svg   # Transparent SVG favicon
 ├── src/
 │   ├── components/
-│   │   ├── ChartPatternSvg.tsx           # Diagram SVG 10 pola grafik klasik
-│   │   ├── CurriculumView.tsx            # Katalog kelas & detail step-by-step
-│   │   ├── DashboardView.tsx             # Landing page dashboard & compounding sim
-│   │   ├── EquityLabLogo.tsx             # Komponen logo selaras tema
-│   │   ├── GlossaryView.tsx              # Direktori 68 istilah pasar modal
-│   │   ├── IhsgChartWidget.tsx           # Widget chart live IHSG TradingView
-│   │   ├── LessonVisualIllustration.tsx  # 12 ilustrasi SVG animasi kontekstual
-│   │   ├── MarketMoversView.tsx          # Halaman Pasar live (Hotlists & Screener)
-│   │   ├── MethodsView.tsx               # 2 grup strategi & halaman detail metode
-│   │   ├── StudyWorkbench.tsx            # Lab Analisis (Fundamental/Teknikal/BEI)
-│   │   └── TechnicalChart.tsx            # Grafik teknikal, chart pattern & istilah
+│   │   ├── ChartPatternSvg.tsx           # Vector diagrams for 10 classic chart patterns
+│   │   ├── CurriculumView.tsx            # Course catalog & interactive step-by-step view
+│   │   ├── DashboardView.tsx             # Landing page dashboard & compounding simulator
+│   │   ├── EquityLabLogo.tsx             # Theme-aligned brand logo component
+│   │   ├── GlossaryView.tsx              # 68-term searchable market glossary
+│   │   ├── IhsgChartWidget.tsx           # Live TradingView IHSG chart widget
+│   │   ├── LessonVisualIllustration.tsx  # 12 animated contextual SVG illustrations
+│   │   ├── MarketMoversView.tsx          # Live IDX Hotlists & Stock Screener page
+│   │   ├── MethodsView.tsx               # 2-group strategy catalog & detail pages
+│   │   ├── StudyWorkbench.tsx            # Analysis Lab (Fundamental / Technical / IDX)
+│   │   └── TechnicalChart.tsx            # Interactive chart, patterns & technical terms
 │   ├── data/
-│   │   ├── learningData.ts       # Dataset Bahasa Indonesia
-│   │   ├── learningDataEn.ts     # Dataset Bahasa Inggris
-│   │   ├── localizedData.ts      # Selector data bilingual
-│   │   └── technicalData.ts      # Data 10 Chart Pattern & 10 Istilah Teknikal
+│   │   ├── learningData.ts       # Indonesian dataset
+│   │   ├── learningDataEn.ts     # English dataset
+│   │   ├── localizedData.ts      # Locale-aware data selector
+│   │   └── technicalData.ts      # 10 Chart Patterns & 10 Technical Terms (ID & EN)
 │   ├── hooks/
-│   │   ├── useMotion.ts          # Parallax scroll & IntersectionObserver pop-out
-│   │   └── useRoute.ts           # URL slug router (supports GitHub Pages base path)
+│   │   ├── useMotion.ts          # Parallax scroll & IntersectionObserver pop-out reveal
+│   │   └── useRoute.ts           # URL slug router (GitHub Pages base-path aware)
 │   ├── i18n/
-│   │   ├── LocaleContext.tsx     # Context & persistensi bahasa ID/EN
-│   │   └── uiStrings.ts          # Kamus teks UI ID & EN
+│   │   ├── LocaleContext.tsx     # Language context & localStorage persistence
+│   │   └── uiStrings.ts          # Complete ID & EN UI string dictionary
 │   ├── styles/
-│   │   ├── tokens.css            # Design tokens warna, tipografi & spasi
-│   │   ├── base.css              # Reset & tipografi dasar
-│   │   └── page.css              # Layout, komponen, parallax & animasi
+│   │   ├── tokens.css            # Color, typography & spacing tokens
+│   │   ├── base.css              # Base reset & typography rules
+│   │   └── page.css              # Layout, components, parallax & animations
 │   ├── App.tsx
-│   └── main.tsx
+│   ├── main.tsx
+│   └── vite-env.d.ts
 ├── index.html
 ├── package.json
 └── vite.config.ts
@@ -109,34 +112,33 @@ equity-lab/
 
 ---
 
-## Menjalankan Secara Lokal
+## Local Development
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Jalankan development server
+# 2. Start the development server
 npm run dev
 
-# 3. Build produksi (TypeScript check + Vite bundle)
+# 3. Run type-check and production build
 npm run build
 
-# 4. Preview hasil build produksi
+# 4. Preview the production bundle locally
 npm run preview
 ```
 
 ---
 
-## Deployment ke GitHub Pages
+## Deployment (GitHub Pages)
 
-Repositori ini sudah dikonfigurasi dengan GitHub Actions workflow di [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml).
+Automated deployment is configured in [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml).
 
-1. Pastikan di pengaturan repositori GitHub: **Settings → Pages → Build and deployment → Source** dipilih **GitHub Actions**.
-2. Setiap `git push` ke branch `main` akan otomatis membangun bundle dengan `base: '/equity-lab/'`, membuat `dist/404.html` untuk dukungan *client-side slug routing*, dan mempublikasikannya ke:
-   - `https://luqmanulhakimdev.github.io/equity-lab/`
+1. In your GitHub repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+2. Every push to `main` builds the app using `npm run build -- --mode pages` (setting `base: '/equity-lab/'`), generates `dist/404.html` to support client-side slug reloads, and publishes automatically to GitHub Pages.
 
 ---
 
-## Disclaimer Edukasi
+## Educational Disclaimer
 
-Seluruh materi, simulasi compounding, kalkulator valuasi, dan contoh kasus di **Equity Lab** disusun semata-mata untuk tujuan edukasi pasar modal Indonesia dan **bukan** merupakan rekomendasi jual atau beli efek.
+All content, compounding simulations, valuation calculators, and illustrative case studies in **Equity Lab** are provided strictly for Indonesian capital market education and do **not** constitute financial advice or a recommendation to buy or sell securities.
