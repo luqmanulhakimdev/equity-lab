@@ -1,0 +1,1285 @@
+import type {
+  ChartPoint,
+  EquityIntroPillar,
+  FundamentalRatio,
+  GlossaryTerm,
+  InvestmentBenefit,
+  InvestmentMethod,
+  LearningTrack,
+  MarketMechanic,
+  OnboardingStep,
+} from './learningData';
+
+export const EQUITY_INTRO_PILLARS_EN: EquityIntroPillar[] = [
+  {
+    id: 'pillar-ownership',
+    title: 'Proof of Business Ownership',
+    subtitle: 'More than just a 4-letter ticker symbol',
+    description:
+      'Buying a stock means you legally own a fractional stake in a publicly listed company, including its assets, brand equity, and future cash flows.',
+    highlight: '1 Lot = 100 Shares',
+  },
+  {
+    id: 'pillar-capital-gain',
+    title: 'Returns from Capital Gain',
+    subtitle: 'Selling at a higher price than your entry',
+    description:
+      'As a business expands and grows net profit, market demand rises—allowing the share price to appreciate above your initial purchase cost.',
+    highlight: 'Long-Term Value Growth',
+  },
+  {
+    id: 'pillar-dividend',
+    title: 'Cash Flow from Dividends',
+    subtitle: 'Periodic profit sharing from the company',
+    description:
+      'Healthy, profitable companies regularly distribute part of their net earnings as cash dividends directly into your Investor Fund Account (RDN).',
+    highlight: 'Recurring Passive Income',
+  },
+];
+
+export const INVESTMENT_BENEFITS_EN: InvestmentBenefit[] = [
+  {
+    id: 'benefit-inflation-hedge',
+    title: 'Protect Purchasing Power Against Inflation',
+    metric: 'Inflation ~3–5%/yr',
+    description:
+      'Cash sitting in a regular savings account loses purchasing power to inflation and bank fees. Productive companies can adjust pricing over time to preserve real value.',
+  },
+  {
+    id: 'benefit-compounding',
+    title: 'Harness the Power of Compounding',
+    metric: 'Snowball Effect',
+    description:
+      'Reinvested gains and dividends generate new returns of their own. The earlier you start, the steeper your long-term wealth curve becomes.',
+  },
+  {
+    id: 'benefit-accessible-capital',
+    title: 'Accessible Capital & High Liquidity',
+    metric: 'Start < Rp 100k',
+    description:
+      'Unlike real estate that requires hundreds of millions upfront, on the Indonesia Stock Exchange (IDX) you can start with 1 lot and liquidate anytime during market hours.',
+  },
+  {
+    id: 'benefit-transparency',
+    title: 'OJK Regulated & Transparent Reporting',
+    metric: 'IDX & KSEI Oversight',
+    description:
+      'Every listed issuer must publish audited financial statements publicly. Your shares are safely registered under your own name at KSEI via AKSes.',
+  },
+];
+
+export const ONBOARDING_ROADMAP_EN: OnboardingStep[] = [
+  {
+    id: 'roadmap-emergency-fund',
+    stepNumber: '01',
+    title: 'Prepare Idle Cash & Clear Goals',
+    description:
+      'Secure your emergency fund first. Invest money you will not need for 1–5+ years so short-term price swings do not force emotional decisions.',
+    actionHint: 'Define your time horizon',
+  },
+  {
+    id: 'roadmap-open-rdn',
+    stepNumber: '02',
+    title: 'Open an RDN at a Licensed Broker',
+    description:
+      'Register a securities account and Investor Fund Account (RDN) online through an OJK-licensed Indonesian brokerage firm.',
+    actionHint: 'Verify ID & bank details',
+  },
+  {
+    id: 'roadmap-learn-analysis',
+    stepNumber: '03',
+    title: 'Learn Fundamentals & Market Terms',
+    description:
+      'Master PER, PBV, ROE, operating cash flow, and key IDX terms such as HAKA/HAKI, ARA/ARB, and Bull/Bear markets before placing orders.',
+    actionHint: 'Practice in Analysis Lab',
+  },
+  {
+    id: 'roadmap-consistent-dca',
+    stepNumber: '04',
+    title: 'Execute Consistently & Review',
+    description:
+      'Begin with liquid Blue Chip stocks using periodic investing (DCA), write down your investment thesis, and review quarterly financial reports.',
+    actionHint: 'Stay disciplined on risk',
+  },
+];
+
+export const FUNDAMENTAL_RATIOS_EN: FundamentalRatio[] = [
+  {
+    id: 'ratio-per',
+    code: 'PER',
+    name: 'Price to Earnings Ratio',
+    sampleValue: '10.5x',
+    benchmark: '< 15.0x',
+    formula: 'Share price divided by Earnings Per Share (EPS)',
+    meaning:
+      'Measures how many years of current net earnings are needed to pay back the share price. Always compare against peers in the same industry.',
+    highlighted: true,
+  },
+  {
+    id: 'ratio-pbv',
+    code: 'PBV',
+    name: 'Price to Book Value',
+    sampleValue: '1.4x',
+    benchmark: '< 2.0x',
+    formula: 'Share price divided by Book Value Per Share (BVPS)',
+    meaning:
+      'Compares market price against net accounting equity. A PBV below 1x indicates the market values the stock below its net book value.',
+  },
+  {
+    id: 'ratio-roe',
+    code: 'ROE',
+    name: 'Return on Equity',
+    sampleValue: '16.8%',
+    benchmark: '> 12.0%',
+    formula: 'Net income divided by total equity × 100%',
+    meaning:
+      'Shows how efficiently management generates profit from shareholders’ equity. Look for a consistent trend over 3 to 5 years.',
+  },
+  {
+    id: 'ratio-der',
+    code: 'DER',
+    name: 'Debt to Equity Ratio',
+    sampleValue: '0.62x',
+    benchmark: '< 1.00x',
+    formula: 'Total liabilities divided by total equity',
+    meaning:
+      'Measures debt proportion relative to equity. Outside banking, a DER below 1x signals a healthier, lower-stress balance sheet.',
+  },
+  {
+    id: 'ratio-dy',
+    code: 'DY',
+    name: 'Dividend Yield',
+    sampleValue: '4.8%',
+    benchmark: '> 3.0%',
+    formula: 'Annual dividend per share divided by share price',
+    meaning:
+      'Percentage of cash returned annually to shareholders via dividends. Also inspect the Dividend Payout Ratio (DPR) for sustainability.',
+  },
+];
+
+export const MARKET_MECHANICS_EN: MarketMechanic[] = [
+  {
+    id: 'mechanic-lot-unit',
+    topic: 'Trading unit',
+    rule: '1 lot equals 100 shares',
+    figure: '100 shs',
+    note: 'Regular market orders on IDX are always executed in multiples of 1 lot.',
+  },
+  {
+    id: 'mechanic-trading-hours',
+    topic: 'IDX sessions',
+    rule: 'Monday to Friday, two main sessions',
+    figure: '09:00 WIB',
+    note: 'Session I runs 09:00–12:00 WIB (Fri 09:00–11:30), Session II runs 13:30–15:49 WIB.',
+  },
+  {
+    id: 'mechanic-settlement',
+    topic: 'Settlement cycle',
+    rule: 'Cash and securities settlement',
+    figure: 'T+2',
+    note: 'Proceeds from selling stocks settle into your RDN two exchange trading days later.',
+  },
+  {
+    id: 'mechanic-dividend-date',
+    topic: 'Dividend dates',
+    rule: 'Cum Date and Ex Date rules',
+    figure: 'T+1',
+    note: 'Holding shares through the closing bell on Cum Date entitles you to the cash dividend.',
+  },
+  {
+    id: 'mechanic-auto-rejection',
+    topic: 'Daily price limits',
+    rule: 'Auto Rejection Upper (ARA) & Lower (ARB)',
+    figure: '20% – 35%',
+    note: 'Daily upper and lower circuit limits vary by price fraction tier on the regular board.',
+  },
+];
+
+export const TECHNICAL_SERIES_EN: ChartPoint[] = [
+  { day: 'Sep 1', price: 3680, ma20: 3640, volume: 42 },
+  { day: 'Sep 4', price: 3740, ma20: 3660, volume: 48 },
+  { day: 'Sep 8', price: 3620, ma20: 3670, volume: 55, label: '3,620' },
+  { day: 'Sep 11', price: 3710, ma20: 3685, volume: 46 },
+  { day: 'Sep 15', price: 3860, ma20: 3715, volume: 72 },
+  { day: 'Sep 18', price: 3940, ma20: 3748, volume: 65, label: '3,940' },
+  { day: 'Sep 22', price: 3820, ma20: 3768, volume: 51 },
+  { day: 'Sep 25', price: 3890, ma20: 3795, volume: 59 },
+  { day: 'Sep 29', price: 4060, ma20: 3832, volume: 88 },
+  { day: 'Oct 2', price: 4180, ma20: 3880, volume: 94, label: '4,180' },
+  { day: 'Oct 6', price: 4090, ma20: 3915, volume: 61 },
+  { day: 'Oct 9', price: 4240, ma20: 3960, volume: 84, label: '4,240' },
+];
+
+export const LEARNING_TRACKS_EN: LearningTrack[] = [
+  {
+    id: 'track-equity-foundations',
+    code: 'COURSE 01',
+    level: 'Beginner',
+    title: 'Stock Foundations & IDX Mechanics',
+    summary: 'Understand what stocks are, how buy/sell queues work, lots, and main indices in everyday language.',
+    duration: '3 steps · 20 min',
+    lessons: [
+      {
+        id: 'lesson-equity-ownership',
+        title: 'Stocks as proof of business ownership',
+        durationMin: 6,
+        visualType: 'ownership-cafe',
+        plainExplanation:
+          'Many people think a stock is just a flashing number on a phone screen. In reality, buying shares of a bank or food company makes you a legal part-owner of that real business—even with a small stake.',
+        analogyTitle: 'Analogy: Co-Owning a Local Coffee Shop',
+        storyAnalogy:
+          'Imagine your friend Budi runs a busy coffee shop and needs Rp 100 million to open a second branch. He splits ownership into 100 certificates (Rp 1 million each). Buying 5 certificates means you own 5% of the coffee shop. As the shop thrives, your certificates rise in value and you receive 5% of annual profits (dividends)!',
+        keyPoint: 'Buying a stock means owning a real fraction of a public company’s assets and cash flows.',
+        takeaway: 'Focus on business quality rather than a 4-letter ticker flickering every second.',
+      },
+      {
+        id: 'lesson-orderbook-mechanics',
+        title: 'Reading Bid, Ask/Offer, HAKA, and HAKI',
+        durationMin: 7,
+        visualType: 'orderbook-market',
+        plainExplanation:
+          'Unlike a supermarket with fixed price tags, stock prices are formed live where buyers (Bid) meet sellers (Ask/Offer) on the exchange order book.',
+        analogyTitle: 'Analogy: Bargaining at a Fruit Market',
+        storyAnalogy:
+          'On the left side, buyers offer Rp 19,800/kg for mangoes (Bid). On the right side, sellers ask Rp 20,000/kg (Ask). If you do not want to wait and immediately pay Rp 20,000 to get the fruit right away, that is HAKA (Hit the Ask). If a seller immediately accepts Rp 19,800 to sell fast, that is HAKI (Hit the Bid).',
+        keyPoint: 'Bid is the left-side buy queue; Ask/Offer is the right-side sell queue on the order book.',
+        takeaway: 'Use limit orders so your entry and exit prices stay firmly under your control.',
+      },
+      {
+        id: 'lesson-idx-boards-indices',
+        title: 'Understanding IHSG, Blue Chips, and Main Indices',
+        durationMin: 7,
+        visualType: 'idx-basket',
+        plainExplanation:
+          'More than 900 companies trade on the Indonesia Stock Exchange. To see whether the overall market is healthy today without checking all 900 stocks, we track indices like IHSG and LQ45.',
+        analogyTitle: 'Analogy: A School’s Average Report Card',
+        storyAnalogy:
+          'IHSG is like the average grade of every student in a giant school. Meanwhile, LQ45 or IDX30 is the honor-roll class containing the 30–45 most active, reliable top performers. For beginners, starting inside the "honor-roll class" (Blue Chips) is far calmer and safer.',
+        keyPoint: 'IHSG tracks the entire IDX market; LQ45 and IDX30 filter the most liquid large-cap issuers.',
+        takeaway: 'Beginners are safer starting with highly liquid Blue Chip stocks with transparent reporting.',
+      },
+    ],
+  },
+  {
+    id: 'track-fundamental-analysis',
+    code: 'COURSE 02',
+    level: 'Beginner – Intermediate',
+    title: 'Fundamental Analysis & Financial Statements',
+    summary: 'Learn how to check business health, judge cheap vs. expensive stocks, and buy with a safety cushion.',
+    duration: '3 steps · 30 min',
+    lessons: [
+      {
+        id: 'lesson-financial-statements',
+        title: 'Three pillars of financial statements',
+        durationMin: 10,
+        visualType: 'financial-health',
+        plainExplanation:
+          'Financial reports sound intimidating, yet they boil down to 3 simple scorecards: how much profit came in (Income Statement), what is owned vs. owed (Balance Sheet), and whether real cash arrived (Cash Flow).',
+        analogyTitle: 'Analogy: Checking Personal Financial Health',
+        storyAnalogy:
+          'Think of assessing a friend’s finances. Monthly salary minus expenses is the Income Statement. House and savings minus mortgage debt is the Balance Sheet. Cash Flow is the actual money hitting the bank—because huge sales on paper mean little if customers never pay in cash!',
+        keyPoint: 'Income tracks profit, balance sheet lists assets & debt, cash flow proves real cash collected.',
+        takeaway: 'Healthy net profit should always be supported by positive operating cash flow.',
+      },
+      {
+        id: 'lesson-relative-valuation',
+        title: 'Judging cheap vs. expensive with PER, PBV, and ROE',
+        durationMin: 10,
+        visualType: 'valuation-scale',
+        plainExplanation:
+          'The most common beginner trap is assuming a Rp 200 stock is cheaper than a Rp 4,000 stock. In investing, cheap or expensive always depends on how much profit the business generates.',
+        analogyTitle: 'Analogy: Buying a Rental Boarding House',
+        storyAnalogy:
+          'Property A sells for Rp 1 billion and earns Rp 100 million/year net profit (10-year payback → PER 10x). Property B sells for Rp 500 million but earns only Rp 10 million/year (50-year payback → PER 50x). Even with a smaller sticker price, Property A is actually far cheaper and pays back 5x faster!',
+        keyPoint: 'PER shows payback years from current earnings; ROE measures how efficiently equity earns profit.',
+        takeaway: 'Always compare a company’s PER and PBV against its 5-year history and direct sector peers.',
+      },
+      {
+        id: 'lesson-margin-of-safety',
+        title: 'Margin of Safety: Buying at a Discount',
+        durationMin: 10,
+        visualType: 'safety-discount',
+        plainExplanation:
+          'No analyst on earth predicts the future with 100% accuracy. Because business conditions can surprise us, smart investors leave a "safety cushion" by buying stocks below their estimated fair value.',
+        analogyTitle: 'Analogy: A 10-Ton Bridge Built for 6-Ton Trucks',
+        storyAnalogy:
+          'When engineers build a bridge for 6-ton trucks, they never design it to hold barely 6 tons—they build it for 10 tons. That extra 4-ton buffer is Margin of Safety. In stocks, if fair value is Rp 5,000, buying around Rp 3,500 (30% discount) keeps your capital protected even if growth slows.',
+        keyPoint: 'Margin of Safety is the discount gap between intrinsic value and your entry price.',
+        takeaway: 'A generous discount cushion protects your money when earnings fall short of projections.',
+      },
+    ],
+  },
+  {
+    id: 'track-technical-analysis',
+    code: 'COURSE 03',
+    level: 'Intermediate',
+    title: 'Technical Analysis & Trend Structure',
+    summary: 'Read chart direction, Support/Resistance bounce zones, and simple indicators without clutter.',
+    duration: '3 steps · 25 min',
+    lessons: [
+      {
+        id: 'lesson-market-structure',
+        title: 'Bullish, Bearish, and Sideways structures',
+        durationMin: 8,
+        visualType: 'trend-stairs',
+        plainExplanation:
+          'Stock charts never move in straight lines—they travel in waves. Your first job when opening any chart is spotting whether those waves are climbing, descending, or moving flat.',
+        analogyTitle: 'Analogy: Climbing a Mountain Staircase',
+        storyAnalogy:
+          'An uptrend (Bullish) looks just like walking up stairs: climb a step, pause briefly to catch your breath (small pullback), then step higher again (Higher High, Higher Low). Avoid fighting gravity by buying stocks walking down the stairs (Bearish) before they stop falling.',
+        keyPoint: 'Uptrends form progressively higher peaks and higher troughs over time.',
+        takeaway: 'Align with the main trend direction before hunting for entry points.',
+      },
+      {
+        id: 'lesson-support-resistance',
+        title: 'Support, Resistance, and Volume Confirmation',
+        durationMin: 9,
+        visualType: 'support-bounce',
+        plainExplanation:
+          'Charts often show recurring psychological zones where buyers consistently step in (Support) or where sellers repeatedly lock in gains (Resistance).',
+        analogyTitle: 'Analogy: A Rubber Ball Bouncing Between Floor and Ceiling',
+        storyAnalogy:
+          'Picture a rubber ball inside a room. The floor stops the ball from falling lower—that is Support. The ceiling caps how high it bounces—that is Resistance. If someone throws the ball with huge force (heavy trading Volume) and breaks through the ceiling, it enters the upper floor (Breakout)!',
+        keyPoint: 'Support absorbs drops, Resistance caps rallies, and Volume proves the strength behind a move.',
+        takeaway: 'A resistance breakout backed by surging volume is far more trustworthy than thin volume.',
+      },
+      {
+        id: 'lesson-indicators-ma-rsi',
+        title: 'Moving Averages and RSI as Simple Filters',
+        durationMin: 8,
+        visualType: 'indicator-gauge',
+        plainExplanation:
+          'Technical indicators are not crystal balls—they are simple dashboards that smooth out daily noise (Moving Average) and show whether price is running too hot or too cold (RSI).',
+        analogyTitle: 'Analogy: Car Dashboard Speed & Engine Temperature',
+        storyAnalogy:
+          'A Moving Average (MA 20) acts like highway lane lines keeping you focused on the true road direction instead of tiny bumps. Meanwhile, RSI (0–100) is your engine temperature gauge: above 70 the engine is overheating (overbought), below 30 it is running cold (oversold).',
+        keyPoint: 'MA tracks smoothed trend direction; RSI measures overbought or oversold momentum.',
+        takeaway: 'Stick to two complementary indicators so your chart stays clean and effortless to read.',
+      },
+    ],
+  },
+  {
+    id: 'track-risk-management',
+    code: 'COURSE 04',
+    level: 'All Levels',
+    title: 'Risk Management & Market Psychology',
+    summary: 'Protect your capital from a single mistake, build steady DCA habits, and beat FOMO.',
+    duration: '3 steps · 20 min',
+    lessons: [
+      {
+        id: 'lesson-position-sizing',
+        title: 'Position Sizing & Stop Loss Rules',
+        durationMin: 7,
+        visualType: 'position-shield',
+        plainExplanation:
+          'Seasoned investors never ask only "how much can I make?"—they first calculate: "If my thesis is wrong, what is the maximum amount I can lose?"',
+        analogyTitle: 'Analogy: Watertight Ship Compartments',
+        storyAnalogy:
+          'Large ships are built with sealed compartments. If one section hits a rock and floods, the rest of the ship stays afloat. Similarly, capping risk per trade to 1%–2% of total portfolio capital ensures no single wrong trade can ever sink your savings.',
+        keyPoint: 'Cap maximum loss per trade around 1% to 2% of your total portfolio equity.',
+        takeaway: 'Protecting your core capital matters far more than chasing one lucky home run.',
+      },
+      {
+        id: 'lesson-dca-rebalancing',
+        title: 'Dollar Cost Averaging (DCA) & Diversification',
+        durationMin: 6,
+        visualType: 'dca-calendar',
+        plainExplanation:
+          'Instead of stressing over picking the exact bottom day, you can invest a fixed amount every month (DCA) and spread holdings across several distinct business sectors.',
+        analogyTitle: 'Analogy: Never Put All Eggs in One Basket',
+        storyAnalogy:
+          'If you carry 10 eggs in one basket and trip, every egg breaks. Splitting them across 4 baskets (say banking, consumer goods, telecom, and energy) means when one sector hits a rough patch, the others keep your portfolio steady.',
+        keyPoint: 'Periodic buying smooths entry cost, while diversification buffers single-sector shocks.',
+        takeaway: 'Rebalance sector weights every 3–6 months so your portfolio stays calm and resilient.',
+      },
+      {
+        id: 'lesson-investment-thesis',
+        title: 'Writing an Investment Thesis & Beating FOMO',
+        durationMin: 7,
+        visualType: 'thesis-compass',
+        plainExplanation:
+          'Your biggest opponent in the stock market is rarely the market itself—it is human emotion: fearing you will miss a green rally (FOMO) or panicking during red days.',
+        analogyTitle: 'Analogy: A Grocery List Before Entering a Supermarket',
+        storyAnalogy:
+          'Walking into a supermarket hungry without a shopping list guarantees impulse junk-food buys. In stocks, your "shopping list" is an Investment Thesis: write 3 short lines covering why you are buying, fair value target, and when you will exit BEFORE market open.',
+        keyPoint: 'Write down your buy rationale, valuation target, and exit rules before placing an order.',
+        takeaway: 'Simple written notes keep your head cool when chat groups get loud.',
+      },
+    ],
+  },
+];
+
+export const INVESTMENT_METHODS_EN: InvestmentMethod[] = [
+  // --- GROUP 1: FOUR CORE STRATEGIES (INVESTING PHILOSOPHY) ---
+  {
+    id: 'value-investing',
+    slug: 'value-investing',
+    name: 'Value Investing',
+    subtitle: 'Buying stocks priced below their intrinsic value based on financial statement analysis',
+    group: 'philosophy',
+    riskLevel: 'Menengah',
+    horizon: '2 – 5+ years',
+    screenTime: '2 – 4 hours / week',
+    suitableFor: 'Patient investors who enjoy assessing business health from financial reports',
+    summary:
+      'Value Investing targets fundamentally solid companies trading significantly below estimated intrinsic value (undervalued). Buying with a wide Margin of Safety protects downside while waiting for the market to re-rate the stock.',
+    pros: [
+      'Downside risk is cushioned by buying at a clear discount (Margin of Safety).',
+      'Strong upside potential when valuation returns toward its historical fair average.',
+      'Decisions are grounded in audited financial data rather than rumors or FOMO.',
+    ],
+    cons: [
+      'Risk of Value Trap: a stock looks cheap (low PER/PBV) because its business is genuinely declining.',
+      'Undervalued shares can stay flat for months before market sentiment shifts.',
+      'Requires basic comfort reading balance sheets, income statements, and cash flows.',
+    ],
+    tips: [
+      'Verify cheapness is not caused by shrinking profit; look for steady ROE (>12%) and low debt (DER < 1x).',
+      'Compare current PER and PBV against the issuer’s 5-year average and direct sector peers.',
+      'Spot clear catalysts such as cost efficiency, expansion, or a corporate Buyback.',
+    ],
+    example: {
+      scenarioTitle: 'Buying a consumer leader during temporary margin pressure',
+      capitalIllustration: 'Entry Rp 2,400 (Fair value Rp 3,600)',
+      walkthrough:
+        'A consumer company averaging 15x PER drops to 10x PER (Rp 2,400) due to temporary raw-material costs while revenue still grows 10%. Investor enters with ~33% Margin of Safety. Two years later margins normalize and price rebounds to Rp 3,600 (+50%).',
+      outcomeNote:
+        'Value Investing is not about buying cheap junk—it is buying quality businesses on sale.',
+    },
+  },
+  {
+    id: 'growth-investing',
+    slug: 'growth-investing',
+    name: 'Growth Investing',
+    subtitle: 'Buying companies with earnings growth and expansion far above industry averages',
+    group: 'philosophy',
+    riskLevel: 'Menengah – Tinggi',
+    horizon: '2 – 5 years',
+    screenTime: '2 – 3 hours / week',
+    suitableFor: 'Investors aiming for multibagger potential who tolerate higher volatility',
+    summary:
+      'Growth Investing selects businesses expanding revenue and net income well above industry averages (e.g., >15–20% annually). Investors accept higher PER multiples while rapid expansion remains intact.',
+    pros: [
+      'High capital gain ceiling with genuine multibagger upside.',
+      'Focuses on structural sector leaders (modern retail, healthcare, digital, renewable energy).',
+      'Rapid EPS compounding can turn today’s premium valuation into a bargain next year.',
+    ],
+    cons: [
+      'Premium multiples can pull back sharply if quarterly growth decelerates.',
+      'Rarely pays high dividends since earnings are reinvested into expansion.',
+      'Requires disciplined review of quarterly earnings releases.',
+    ],
+    tips: [
+      'Use the PEG ratio (PER divided by earnings growth rate) to avoid overpaying.',
+      'Ensure growth is driven by healthy organic demand and cash flow rather than excessive debt.',
+      'Prepare an exit review if earnings growth slows for two consecutive quarters.',
+    ],
+    example: {
+      scenarioTitle: 'Expanding retail chain compounding EPS at 25%/yr',
+      capitalIllustration: 'Rp 10,000,000 entry @ Rp 1,000',
+      walkthrough:
+        'A retail company opens dozens of profitable stores annually with positive cash flow, growing EPS 25% per year for 3 years. Even bought at 20x PER, compounding earnings propel the share price from Rp 1,000 to Rp 2,100 (+110%).',
+      outcomeNote:
+        'As long as the earnings growth engine stays healthy and debt is controlled, let winners compound.',
+    },
+  },
+  {
+    id: 'dividend-investing',
+    slug: 'dividend-investing',
+    name: 'Dividend (Income) Investing',
+    subtitle: 'Focusing on mature issuers consistently paying cash dividends for passive income',
+    group: 'philosophy',
+    riskLevel: 'Rendah – Menengah',
+    horizon: '3 – 10+ years',
+    screenTime: '1 – 2 hours / month',
+    suitableFor: 'Passive-income seekers and conservative-to-moderate investors',
+    summary:
+      'Dividend Investing focuses on collecting mature, profitable companies that reliably distribute cash dividends with attractive yields (typically >5%/yr), building steady passive cash flow.',
+    pros: [
+      'Generates real cash flow into your RDN even while share prices move sideways.',
+      'Consistent dividend payers typically operate mature businesses with strong operating cash flow.',
+      'Provides psychological comfort during Bear Markets as dividends continue arriving.',
+    ],
+    cons: [
+      'Risk of Dividend Trap: share price drops more than the dividend payout on Ex Date.',
+      'Capital appreciation is often slower than high-growth stocks.',
+      'Cyclical commodity dividends can shrink when commodity prices weaken.',
+    ],
+    tips: [
+      'Avoid chasing right before Cum Date; accumulate calmly 3–6 months ahead of dividend season.',
+      'Inspect 5-year payout consistency and ensure DPR is backed by operating cash flow.',
+      'Reinvest cash dividends into extra lots to accelerate compounding.',
+    ],
+    example: {
+      scenarioTitle: 'Building a 7%/year dividend income portfolio',
+      capitalIllustration: 'Capital Rp 50,000,000',
+      walkthrough:
+        'An investor collects mature banking and energy dividend payers averaging 7% yield well before AGM season (March–May). Roughly Rp 3,500,000 in cash lands in RDN annually to fund expenses or buy additional shares.',
+      outcomeNote:
+        'Prioritize sustainable earnings and payout consistency over one-off jumbo dividend lures.',
+    },
+  },
+  {
+    id: 'index-investing',
+    slug: 'index-investing',
+    name: 'Index / Passive Investing',
+    subtitle: 'Tracking market indices (IDX30 / LQ45) via ETFs or index funds without picking single stocks',
+    group: 'philosophy',
+    riskLevel: 'Rendah',
+    horizon: '5 – 20+ years',
+    screenTime: '15 mins / month',
+    suitableFor: 'Beginners, busy professionals, and investors seeking broad market returns effortlessly',
+    summary:
+      'Index Investing does not try to outguess the market by picking individual winners—instead, you own a basket of top listed companies (like IDX30 or LQ45) through low-cost equity ETFs or index mutual funds.',
+    pros: [
+      'Instant diversification across 30–45 leading companies in a single transaction.',
+      'Very low fees and zero time spent dissecting individual company financial reports.',
+      'Historically outperforms a large share of high-turnover active portfolios over the long run.',
+    ],
+    cons: [
+      'Returns match the index average (no rapid single-stock multibagger upside).',
+      'Still declines when the broad market (IHSG) enters a Bear Market.',
+      'Some IDX ETFs have wider bid-ask spreads that require checking order book liquidity.',
+    ],
+    tips: [
+      'Pick ETFs or index funds with low expense ratios and tight tracking error (e.g., IDX30 or LQ45).',
+      'Pair Index Investing with monthly DCA execution for a truly hands-off system.',
+      'Commit to holding at least 5+ years so full market cycles work in your favor.',
+    ],
+    example: {
+      scenarioTitle: 'Periodic allocation into an IDX30 equity ETF',
+      capitalIllustration: 'Rp 1,500,000 / mo into IDX30 ETF',
+      walkthrough:
+        'Instead of manually picking 30 bank, consumer, and telecom stocks, the investor buys an IDX30 ETF directly in their brokerage app (minimum 1 lot). One click spreads capital across Indonesia’s 30 most liquid blue chips.',
+      outcomeNote:
+        'Index Investing is the simplest, lowest-stress path to grow alongside the Indonesian economy.',
+    },
+  },
+
+  // --- GROUP 2: FOUR EXECUTION METHODS (HOW & WHEN TO BUY) ---
+  {
+    id: 'dollar-cost-averaging',
+    slug: 'dollar-cost-averaging',
+    name: 'Dollar-Cost Averaging (DCA)',
+    subtitle: 'Investing a fixed amount regularly every month regardless of whether prices are up or down',
+    group: 'execution',
+    riskLevel: 'Rendah – Menengah',
+    horizon: '3 – 15+ years',
+    screenTime: '15 mins / month',
+    suitableFor: 'Salaried employees and long-term investors who want stress-free execution',
+    summary:
+      'DCA means buying selected stocks on a fixed schedule (e.g., every payday) with the same nominal amount. You automatically buy more lots when prices dip and fewer lots when prices rise, smoothing your average cost.',
+    pros: [
+      'Eliminates the pressure of guessing exact market bottoms (market timing).',
+      'Builds consistent investing discipline and neutralizes FOMO or panic.',
+      'Pairs seamlessly with Index Investing, Dividend Investing, and Blue Chip stocks.',
+    ],
+    cons: [
+      'In a nonstop rising market, results can trail investing a Lump Sum upfront.',
+      'Will not save a portfolio if applied to fundamentally deteriorating companies.',
+      'Requires multi-year consistency for compounding to truly shine.',
+    ],
+    tips: [
+      'Set a fixed monthly date (e.g., the 25th) and execute without second-guessing.',
+      'Focus on 3–5 quality Blue Chip stocks or broad index ETFs.',
+      'Check fundamentals every 6 months to ensure business health stays intact.',
+    ],
+    example: {
+      scenarioTitle: 'Monthly Rp 1 million allocation into a major bank',
+      capitalIllustration: 'Rp 1,000,000 / mo',
+      walkthrough:
+        'Month 1 price is Rp 4,000 → buy 2 lots (carry Rp 200k forward). Month 2 dips to Rp 3,600 → Rp 1.2M buys 3 lots. Month 3 rebounds to Rp 4,200 → buy 2 lots. You collect 7 lots at ~Rp 3,885 average cost without guessing the bottom.',
+      outcomeNote:
+        'Schedule consistency drives DCA results far more than short-term market forecasts.',
+    },
+  },
+  {
+    id: 'lump-sum',
+    slug: 'lump-sum',
+    name: 'Lump Sum',
+    subtitle: 'Investing your entire available capital at once (most effective during deep market corrections)',
+    group: 'execution',
+    riskLevel: 'Menengah',
+    horizon: '3 – 10+ years',
+    screenTime: '1 – 2 hours at entry',
+    suitableFor: 'Investors holding ready idle capital (bonuses/business proceeds) who tolerate swings',
+    summary:
+      'Lump Sum deploys all available investment capital at a single point in time. Historically, it shines when the market experiences a deep correction (Bear Market) or when quality stocks trade at steep valuation discounts.',
+    pros: [
+      '100% of your capital starts compounding and earning dividends from day one.',
+      'Highly effective right after sharp market pullbacks to lock in discounted valuations.',
+      'Simpler execution with fewer split orders and brokerage transactions.',
+    ],
+    cons: [
+      'High psychological stress if prices drop further right after your full entry.',
+      'Demands strong valuation conviction so you do not panic-sell.',
+      'Leaves no idle cash reserve if an even deeper discount appears.',
+    ],
+    tips: [
+      'Apply Lump Sum only to high-quality assets clearly priced below historical valuation averages.',
+      'Ensure 100% of the capital is idle money (emergency fund strictly separated).',
+      'If unsure emotionally, split 50% Lump Sum now and phase the remaining 50% over 3 months.',
+    ],
+    example: {
+      scenarioTitle: 'Deploying capital during a -20% IHSG pullback',
+      capitalIllustration: 'Rp 30,000,000 upfront',
+      walkthrough:
+        'Global headwinds push IHSG down 20%, discounting a top Blue Chip bank to 10x PER. Investor deploys Rp 30 million upfront and holds for 3 years. As the economy recovers, the position gains +45% plus full dividends from year one.',
+      outcomeNote:
+        'Lump Sum wins big when deployed into valuation discounts—never into peak euphoria.',
+    },
+  },
+  {
+    id: 'buy-on-weakness',
+    slug: 'buy-on-weakness',
+    name: 'Buy on Weakness (BoW)',
+    subtitle: 'Buying in stages only when share price pulls back into a strong support zone',
+    group: 'execution',
+    riskLevel: 'Menengah',
+    horizon: 'Weeks – Years',
+    screenTime: '30 – 60 mins / day',
+    suitableFor: 'Patient investors & swing traders waiting for technical pullbacks',
+    summary:
+      'Buy on Weakness accumulates shares gradually during healthy pullbacks toward strong Support zones or major Moving Averages—strictly when the broader uptrend or business fundamentals remain intact.',
+    pros: [
+      'Secures a much lower entry price than chasing green rallies.',
+      'Closer distance to Stop Loss creates a superior Risk-to-Reward ratio.',
+      'Prevents FOMO entries near local peaks.',
+    ],
+    cons: [
+      'Risk of catching a falling knife if the Support zone breaks down.',
+      'Strong momentum stocks sometimes rally without ever reaching your target buy zone.',
+      'Requires patience and basic skill reading Support levels and bounce confirmation.',
+    ],
+    tips: [
+      'Wait for selling pressure to fade (shrinking red volume or hammer rejection candles at Support).',
+      'Scale in across 2–3 tranches (e.g., 30% at Support, 40% upon confirmed bounce).',
+      'Always define a strict Stop Loss below Support in case of a Breakdown.',
+    ],
+    example: {
+      scenarioTitle: 'Waiting for a bounce at Rp 3,620 Support',
+      capitalIllustration: 'Rp 10,000,000 (2 tranches)',
+      walkthrough:
+        'An uptrending stock pulls back from Rp 3,940 to strong Support at Rp 3,620. Instead of chasing highs, the investor scales in near Rp 3,640 as selling dries up, setting Stop Loss at Rp 3,520 (-3.3%). Price rebounds to Rp 4,180 (+14.8%).',
+      outcomeNote:
+        'Only use Buy on Weakness on healthy uptrends—never on collapsing stocks with no floor.',
+    },
+  },
+  {
+    id: 'buy-on-breakout',
+    slug: 'buy-on-breakout',
+    name: 'Buy on Breakout (BoB)',
+    subtitle: 'Buying when price breaks above upper resistance backed by strong volume confirmation',
+    group: 'execution',
+    riskLevel: 'Menengah – Tinggi',
+    horizon: 'Days – Months',
+    screenTime: '30 – 60 mins / day',
+    suitableFor: 'Momentum investors & traders who prefer confirmed trend strength',
+    summary:
+      'Buy on Breakout enters right as price pushes decisively above key Resistance or exits a long Sideways range, backed by surging trading volume well above the daily average.',
+    pros: [
+      'Avoids dead capital sitting in Sideways ranges by entering as momentum ignites.',
+      'Heavy volume confirmation often signals institutional or big-player accumulation.',
+      'Fast upside potential once overhead seller supply at Resistance is cleared.',
+    ],
+    cons: [
+      'Vulnerable to False Breakouts: price pokes above Resistance briefly then reverses back down.',
+      'Slightly higher entry price compared to buying near Support lows.',
+      'Requires rapid Stop Loss discipline if price fails to hold above the breakout line.',
+    ],
+    tips: [
+      'Require breakout volume of at least 1.5x to 2x the 20-day average volume.',
+      'Safer entries wait for the daily candle close (near 15:45 WIB) or a clean retest of broken Resistance.',
+      'Set a firm Stop Loss (e.g., 3%–5% below the breakout level) to guard against False Breakouts.',
+    ],
+    example: {
+      scenarioTitle: 'Entering on Rp 4,180 Resistance breakout with 2x volume',
+      capitalIllustration: 'Rp 10,000,000 @ Rp 4,200',
+      walkthrough:
+        'After two months capped below Rp 4,180, price breaks through to Rp 4,200 on double average volume. Investor enters at Rp 4,200, sets Stop Loss at Rp 4,030 (-4%), and targets Rp 4,650 (+10.7%).',
+      outcomeNote:
+        'Without strong volume confirmation, resistance breakouts frequently turn into False Breakout traps.',
+    },
+  },
+];
+
+export const GLOSSARY_TERMS_EN: GlossaryTerm[] = [
+  // --- DASAR & PASAR ---
+  {
+    id: 'term-ihsg',
+    term: 'IHSG (JCI)',
+    shortName: 'Jakarta Composite Index',
+    category: 'Dasar & Pasar',
+    summary: 'The benchmark index tracking the overall performance of all stocks listed on the Indonesia Stock Exchange (IDX).',
+    example: 'A +1.2% gain in IHSG signals broad strength across major Indonesian blue-chip stocks.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-bull-market',
+    term: 'Bull Market',
+    shortName: 'Bullish Market',
+    category: 'Dasar & Pasar',
+    summary: 'A sustained market uptrend (typically rising >20% from recent lows) fueled by economic optimism and strong buying inflows.',
+    example: 'During a Bull Market, foreign inflows accelerate and leading stocks frequently print new highs.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-bear-market',
+    term: 'Bear Market',
+    shortName: 'Bearish Market',
+    category: 'Dasar & Pasar',
+    summary: 'A prolonged market downturn (typically falling >20% from peak) accompanied by cautious or pessimistic sentiment.',
+    example: 'Value investors often prepare cash during a Bear Market to accumulate quality businesses at deep discounts.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-sideways',
+    term: 'Sideways',
+    shortName: 'Consolidation / Range-bound',
+    category: 'Dasar & Pasar',
+    summary: 'A flat price phase oscillating between clear lower and upper bounds without a dominant upward or downward trend.',
+    example: 'The stock moved sideways between Rp 1,200 and Rp 1,300 for two months awaiting quarterly earnings.',
+  },
+  {
+    id: 'term-ipo',
+    term: 'IPO',
+    shortName: 'Initial Public Offering',
+    category: 'Dasar & Pasar',
+    summary: 'The first public sale of shares when a private company lists on the stock exchange (becoming a Tbk public company).',
+    example: 'Retail investors can subscribe to Indonesian IPOs via the e-IPO portal before the official listing date.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-lot',
+    term: 'Lot',
+    category: 'Dasar & Pasar',
+    summary: 'The standard trading unit on IDX representing 100 shares per single lot.',
+    example: 'Buying 5 lots of a Rp 1,000 stock requires Rp 500,000 before brokerage fees.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-blue-chip',
+    term: 'Blue Chip',
+    shortName: 'First Liner',
+    category: 'Dasar & Pasar',
+    summary: 'Large-capitalization companies with established track records, high liquidity, and resilient long-term earnings.',
+    example: 'Major Indonesian banks and staple consumer leaders that drive IHSG belong to the Blue Chip tier.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-dca',
+    term: 'DCA',
+    shortName: 'Dollar Cost Averaging',
+    category: 'Dasar & Pasar',
+    summary: 'Investing a fixed nominal amount at regular intervals (e.g., monthly) regardless of short-term price fluctuations.',
+    example: 'Investing Rp 1 million every payday into a Blue Chip stock keeps your average purchase cost balanced.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-compounding-interest',
+    term: 'Compounding Interest',
+    shortName: 'Snowball Return Effect',
+    category: 'Dasar & Pasar',
+    summary: 'The exponential growth effect when reinvested profits and dividends begin generating additional returns of their own.',
+    example: 'Reinvesting annual dividends into extra lots steadily increases your dividend income each year.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-warrant',
+    term: 'Warrant (Waran)',
+    shortName: 'Equity / Structured Warrant',
+    category: 'Dasar & Pasar',
+    summary: 'A derivative security granting the right (not obligation) to buy the underlying stock at a fixed exercise price before expiration.',
+    example: 'Warrant prices swing wildly and can drop to Rp 1 or expire worthless if held past maturity.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-porto',
+    term: 'Porto (Portfolio)',
+    shortName: 'Investment Holdings',
+    category: 'Dasar & Pasar',
+    summary: 'The complete collection of stocks and RDN cash owned by an investor, along with their weights and performance.',
+    example: 'A balanced porto spreads capital across banking, consumer staples, and energy sectors.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-pnl',
+    term: 'P&L',
+    shortName: 'Profit and Loss',
+    category: 'Dasar & Pasar',
+    summary: 'A summary of investment/trading gains or losses, split into Unrealized P&L (open/floating) and Realized P&L (closed trades).',
+    example: 'Even if Unrealized P&L shows +15%, profits only become cash in your RDN once sold (Realized P&L).',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-ara-arb',
+    term: 'ARA & ARB',
+    shortName: 'Auto Rejection Upper & Lower',
+    category: 'Dasar & Pasar',
+    summary: 'The maximum daily percentage gain (ARA) and loss (ARB) limits permitted for a stock in one IDX trading day.',
+    example: 'The exchange engine automatically rejects buy orders placed above the daily ARA ceiling.',
+  },
+  {
+    id: 'term-rdn',
+    term: 'RDN',
+    shortName: 'Investor Fund Account',
+    category: 'Dasar & Pasar',
+    summary: 'A dedicated bank account under your own name linked to your broker to hold trading cash and receive dividends.',
+    example: 'All stock sale proceeds and cash dividends settle automatically into your RDN.',
+  },
+  {
+    id: 'term-cut-loss',
+    term: 'Cut Loss',
+    shortName: 'Planned Loss Exit',
+    category: 'Dasar & Pasar',
+    summary: 'Deliberately selling a losing position according to plan to prevent small losses from growing when your thesis breaks.',
+    example: 'A trader executes a 5% Cut Loss below support to protect core capital.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-average-down',
+    term: 'Average Down & Up',
+    category: 'Dasar & Pasar',
+    summary: 'Average Down means buying more as price falls to lower your average cost; Average Up means adding shares into a winning uptrend.',
+    example: 'Average Down is only prudent on fundamentally strong businesses, never on collapsing issuers.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-suspend',
+    term: 'Suspend & UMA',
+    shortName: 'Unusual Market Activity & Halt',
+    category: 'Dasar & Pasar',
+    summary: 'UMA is an IDX alert for abnormal price moves; Suspend is a temporary trading halt imposed by IDX to protect investors.',
+    example: 'Stocks surging hundreds of percent without fundamental news often receive a UMA notice before suspension.',
+    riskTag: 'Waspada Risiko',
+  },
+
+  // --- ORDER & TRANSAKSI ---
+  {
+    id: 'term-bid',
+    term: 'Bid',
+    shortName: 'Buy Queue Price',
+    category: 'Order & Transaksi',
+    summary: 'The left side of the order book displaying active buy prices and lot quantities queued by prospective buyers.',
+    example: 'A top Bid at Rp 4,000 means the leading buyer is willing to purchase shares at that price.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-ask',
+    term: 'Ask (Offer)',
+    shortName: 'Sell Queue Price',
+    category: 'Order & Transaksi',
+    summary: 'The right side of the order book displaying active sell prices and lot quantities queued by sellers.',
+    example: 'Buying directly at the lowest Ask price (HAKA) fills your order immediately without waiting.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-freq',
+    term: 'Freq (Frequency)',
+    shortName: 'Transaction Frequency',
+    category: 'Order & Transaksi',
+    summary: 'The total count of matched buy-sell transactions executed on a stock during a single trading day.',
+    example: 'A sudden jump in Freq alongside rising volume signals intense active market participation.',
+  },
+  {
+    id: 'term-match',
+    term: 'Match (Matched)',
+    shortName: 'Executed Order',
+    category: 'Order & Transaksi',
+    summary: 'Order status indicating your buy or sell order has met a counterparty at the target price and officially filled.',
+    example: 'Once a buy order turns Matched, the shares immediately appear in your portfolio.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-pending',
+    term: 'Pending',
+    shortName: 'Queued / Waiting Order',
+    category: 'Order & Transaksi',
+    summary: 'Order status when a trade has not yet filled because it is waiting in the price queue or awaiting an auto-order trigger.',
+    example: 'A limit buy placed below the current market price stays Pending until price drops to reach it.',
+  },
+  {
+    id: 'term-active-order',
+    term: 'Active Order (Open Order)',
+    shortName: 'Live Exchange Order',
+    category: 'Order & Transaksi',
+    summary: 'An order accepted by the exchange engine that remains live on the order book until fully matched or cancelled.',
+    example: 'While an order is Active, you can still modify its price/lots (Amend) or cancel it (Withdraw).',
+  },
+  {
+    id: 'term-gtc',
+    term: 'GTC',
+    shortName: 'Good Till Cancelled',
+    category: 'Order & Transaksi',
+    summary: 'An order duration instruction that stays active across multiple trading days until filled or manually cancelled.',
+    example: 'Busy professionals use GTC orders so their Take Profit or Stop Loss stays active without re-entering daily.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-gfd',
+    term: 'GFD',
+    shortName: 'Good For Day',
+    category: 'Order & Transaksi',
+    summary: 'The standard single-day order validity; any unfilled portion expires automatically when the market closes.',
+    example: 'Most manual limit orders in Indonesian brokerage apps default to GFD.',
+  },
+  {
+    id: 'term-amend',
+    term: 'Amend',
+    shortName: 'Modify Active Order',
+    category: 'Order & Transaksi',
+    summary: 'A broker feature to adjust the price or lot size of an unfilled Active Order without cancelling and recreating it.',
+    example: 'If price climbs away from your buy queue, use Amend to raise your bid price for a faster fill.',
+  },
+  {
+    id: 'term-stop-loss',
+    term: 'Stop Loss (SL)',
+    shortName: 'Automated Loss Limit',
+    category: 'Order & Transaksi',
+    summary: 'A conditional sell order that triggers automatically if price drops to your predetermined maximum loss threshold.',
+    example: 'Buying at Rp 1,000 with a Stop Loss at Rp 950 caps downside risk near -5%.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-take-profit',
+    term: 'Take Profit (TP)',
+    shortName: 'Profit Realization Target',
+    category: 'Order & Transaksi',
+    summary: 'A planned or automated sell order at a target gain level to lock floating profits into RDN cash.',
+    example: 'Traders often scale out Take Profit in stages at +10% and +20% to secure gains.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-day-trade',
+    term: 'Day Trade',
+    shortName: 'Intraday Trading',
+    category: 'Order & Transaksi',
+    summary: 'Buying and selling the same stock within a single trading session so no positions are held overnight.',
+    example: 'Day traders focus on liquid, volatile movers and flatten all positions before 15:49 WIB.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-trading-limit',
+    term: 'Trading Limit',
+    shortName: 'Broker Buying Power Facility',
+    category: 'Order & Transaksi',
+    summary: 'Maximum buying power extended by a broker based on your RDN cash and eligible stock collateral (haircut value).',
+    example: 'Using Trading Limit beyond your RDN cash must be settled before T+2 to avoid penalties or forced sell.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-leverage',
+    term: 'Leverage',
+    shortName: 'Borrowed Buying Power / Margin',
+    category: 'Order & Transaksi',
+    summary: 'Using borrowed funds (margin accounts or trading limits) to control a larger stock position than your own cash allows.',
+    example: 'Leverage is a double-edged sword: it magnifies profits on rallies but equally multiplies losses on drops.',
+    riskTag: 'Waspada Risiko',
+  },
+
+  // --- ISTILAH RETAIL & BURSA ---
+  {
+    id: 'term-haka',
+    term: 'HAKA',
+    shortName: 'Hajar Kanan (Hit the Ask)',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Indonesian retail slang for buying immediately at the right-side Ask/Offer price for instant execution without queuing.',
+    example: 'During a high-volume breakout, aggressive traders often HAKA to avoid missing the move.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-haki',
+    term: 'HAKI',
+    shortName: 'Hajar Kiri (Hit the Bid)',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Indonesian retail slang for selling immediately into the left-side Bid queue to exit a position instantly.',
+    example: 'When sudden negative news hits, traders may HAKI to convert shares back to cash immediately.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-saham-gorengan',
+    term: 'Saham Gorengan',
+    shortName: 'Speculative Third-Liner Stock',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Popular term for small-cap stocks with weak or unclear fundamentals that swing wildly due to heavy speculation.',
+    example: 'Speculative stocks can hit upper limit (ARA) for days, then lock at lower limit (ARB) trapping retail buyers.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-saham-konglo',
+    term: 'Saham Konglo',
+    shortName: 'Conglomerate Group Stock',
+    category: 'Istilah Retail & Bursa',
+    summary: 'IDX issuers controlled by major Indonesian conglomerate groups, often moving briskly on corporate actions or group expansions.',
+    example: 'Conglomerate stocks frequently draw strong interest around renewable energy pivots, acquisitions, or global index inclusion.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-bandar',
+    term: 'Bandar / Market Maker',
+    shortName: 'Big Capital Player',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Large-capital institutions or major operators whose accumulation and distribution flows heavily influence short-term price action.',
+    example: 'Flow analysts monitor broker summaries to gauge whether large players are accumulating or distributing.',
+  },
+  {
+    id: 'term-nyangkut',
+    term: 'Nyangkut',
+    shortName: 'Deeply Trapped / Bagholding',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Retail slang for buying near a peak and holding a deep unrealized loss because you refuse to cut losses.',
+    example: 'Chasing parabolic rallies without a Stop Loss is the fastest way to end up bagholding (nyangkut).',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-fomo',
+    term: 'FOMO',
+    shortName: 'Fear of Missing Out',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Anxiety of missing gains that drives impulsive buying purely because a stock is trending or hyped.',
+    example: 'FOMO entries typically happen near local tops just as early buyers take profits.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-pompom',
+    term: 'Pompom',
+    shortName: 'Pump and Dump Hype',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Exaggerating bullish narratives on social media to lure retail buyers while promoters quietly unload their shares.',
+    example: 'Always verify official IDX financial statements instead of buying based on social media hype.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-cuan',
+    term: 'Cuan',
+    shortName: 'Profit / Gain',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Popular Indonesian market slang for profits earned from stock price appreciation or dividends.',
+    example: 'Paper gains only become real cuan once locked in through Take Profit into your RDN.',
+  },
+  {
+    id: 'term-hsc',
+    term: 'HSC',
+    shortName: 'Hold Sampai Cuan (Hold Until Profit)',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Retail slang for stubbornly holding a losing stock until it turns profitable instead of executing a Stop Loss.',
+    example: 'Blind HSC on speculative stocks with poor fundamentals risks locking capital for years or facing delisting.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-multibagger',
+    term: 'Multibagger',
+    category: 'Istilah Retail & Bursa',
+    summary: 'A stock that multiplies several times over (100%+ gain) from your entry price driven by sustained business growth.',
+    example: 'Buying at Rp 500 and holding to Rp 2,500 produces a 5-bagger (+400% return).',
+  },
+  {
+    id: 'term-scalping-swing',
+    term: 'Scalping & Swing Trading',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Scalping executes ultra-fast trades in minutes/hours; Swing Trading holds positions for days to weeks along trend waves.',
+    example: 'Full-time employees usually fit Swing Trading or Value Investing much better than intraday Scalping.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-window-dressing',
+    term: 'Window Dressing',
+    category: 'Istilah Retail & Bursa',
+    summary: 'A seasonal tendency for leading blue-chip stocks to strengthen near quarter-end or December as fund managers polish portfolios.',
+    example: 'Historically, major IDX banking stocks often see tailwinds in December due to Window Dressing.',
+  },
+
+  // --- FUNDAMENTAL ---
+  {
+    id: 'term-per',
+    term: 'PER',
+    shortName: 'Price to Earnings Ratio',
+    category: 'Fundamental',
+    summary: 'Share price divided by earnings per share (EPS) to gauge how expensive or cheap a stock is relative to earnings.',
+    example: 'A Rp 2,000 share price with Rp 200 EPS equals a 10x PER.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-pbv',
+    term: 'PBV',
+    shortName: 'Price to Book Value',
+    category: 'Fundamental',
+    summary: 'Market share price compared against net accounting equity (book value) per share.',
+    example: 'A 0.9x PBV means the stock trades 10% below its net book value.',
+  },
+  {
+    id: 'term-roe',
+    term: 'ROE',
+    shortName: 'Return on Equity',
+    category: 'Fundamental',
+    summary: 'Percentage of annual net profit generated from total shareholders’ equity.',
+    example: 'Consistent ROE above 15% signals strong capital efficiency and competitive advantage.',
+  },
+  {
+    id: 'term-eps',
+    term: 'EPS',
+    shortName: 'Earnings Per Share',
+    category: 'Fundamental',
+    summary: 'Portion of a company’s net profit allocated to each outstanding share.',
+    example: 'Steady annual EPS growth is the primary long-term driver of share prices.',
+  },
+  {
+    id: 'term-der',
+    term: 'DER',
+    shortName: 'Debt to Equity Ratio',
+    category: 'Fundamental',
+    summary: 'Total liabilities divided by equity, measuring how heavily a company relies on debt financing.',
+    example: 'A manufacturer with 0.5x DER carries debt equal to half of its own equity.',
+  },
+  {
+    id: 'term-market-cap',
+    term: 'Market Cap',
+    shortName: 'Market Capitalization',
+    category: 'Fundamental',
+    summary: 'Total market valuation of a company calculated by multiplying share price by total outstanding shares.',
+    example: 'Issuers with Market Cap above Rp 100 trillion are classified as stable big-cap leaders.',
+  },
+  {
+    id: 'term-free-float',
+    term: 'Free Float',
+    category: 'Fundamental',
+    summary: 'Percentage of total shares freely available for public trading outside controlling shareholders.',
+    example: 'Very low Free Float can cause sharp price swings even on modest trading volume.',
+  },
+  {
+    id: 'term-margin-of-safety',
+    term: 'Margin of Safety',
+    shortName: 'MOS',
+    category: 'Fundamental',
+    summary: 'The discount between your purchase price and estimated intrinsic value to buffer analytical errors.',
+    example: 'If fair value is estimated at Rp 5,000, buying at Rp 3,500 provides a 30% Margin of Safety.',
+    riskTag: 'Strategi',
+  },
+
+  // --- TEKNIKAL ---
+  {
+    id: 'term-support',
+    term: 'Support',
+    category: 'Teknikal',
+    summary: 'A lower price zone where buying demand tends to emerge and halt further declines.',
+    example: 'Price bouncing three times near Rp 3,600 confirms that zone as strong support.',
+  },
+  {
+    id: 'term-resistance',
+    term: 'Resistance',
+    category: 'Teknikal',
+    summary: 'An upper price zone where selling pressure tends to increase and cap rallies.',
+    example: 'Breaking above resistance on high volume often marks the start of a new uptrend.',
+  },
+  {
+    id: 'term-breakout',
+    term: 'Breakout & Breakdown',
+    category: 'Teknikal',
+    summary: 'Breakout occurs when price pushes above resistance; Breakdown occurs when price drops below support.',
+    example: 'A valid breakout is typically confirmed by volume well above the 20-day average.',
+  },
+  {
+    id: 'term-moving-average',
+    term: 'Moving Average',
+    shortName: 'MA / EMA',
+    category: 'Teknikal',
+    summary: 'A rolling average line of closing prices over a set period to smooth daily noise and reveal trend direction.',
+    example: 'Price trading above MA 20 and MA 50 reflects healthy short-to-medium-term momentum.',
+  },
+  {
+    id: 'term-golden-death-cross',
+    term: 'Golden Cross & Death Cross',
+    category: 'Teknikal',
+    summary: 'Golden Cross occurs when a shorter MA crosses above a longer MA (bullish signal); Death Cross is the bearish opposite.',
+    example: 'Many technical traders watch MA 50 crossing above MA 200 as major uptrend confirmation.',
+  },
+  {
+    id: 'term-rsi',
+    term: 'RSI',
+    shortName: 'Relative Strength Index',
+    category: 'Teknikal',
+    summary: 'A 0-to-100 momentum oscillator used to spot overbought or oversold price conditions.',
+    example: 'RSI above 70 suggests overbought conditions, while below 30 signals oversold territory.',
+  },
+  {
+    id: 'term-candlestick',
+    term: 'Candlestick',
+    category: 'Teknikal',
+    summary: 'Visual price bar showing Open, High, Low, and Close (OHLC) within a chosen timeframe.',
+    example: 'A long lower wick (hammer) at support signals strong rejection of selling pressure.',
+  },
+  {
+    id: 'term-pullback',
+    term: 'Pullback',
+    shortName: 'Healthy Temporary Dip',
+    category: 'Teknikal',
+    summary: 'A temporary dip inside a primary uptrend that retests Support or prior Resistance before resuming higher.',
+    example: 'Many swing traders wait for a low-volume Pullback near MA 20 instead of chasing extended rallies.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-overbought-oversold',
+    term: 'Overbought & Oversold',
+    shortName: 'Stretched Momentum Zones',
+    category: 'Teknikal',
+    summary: 'Overbought signals price rallied too fast and risks a pullback (RSI > 70); Oversold signals sharp selling with rebound potential (RSI < 30).',
+    example: 'When RSI enters Overbought territory, disciplined buyers avoid FOMO entries.',
+  },
+  {
+    id: 'term-gap',
+    term: 'Gap (Gap Up & Gap Down)',
+    shortName: 'Empty Price Space',
+    category: 'Teknikal',
+    summary: 'An empty price space on a chart when today’s open jumps well above (Gap Up) or below (Gap Down) yesterday’s close.',
+    example: 'Stronger-than-expected quarterly earnings frequently trigger a Gap Up at the 09:00 WIB open.',
+  },
+  {
+    id: 'term-trendline',
+    term: 'Trendline',
+    shortName: 'Primary Trend Direction Line',
+    category: 'Teknikal',
+    summary: 'A straight line connecting consecutive swing lows or highs to map the dominant uptrend or downtrend.',
+    example: 'As long as price holds above an ascending Trendline, the primary uptrend remains intact.',
+  },
+
+  // --- AKSI KORPORASI ---
+  {
+    id: 'term-cum-date',
+    term: 'Cum Date',
+    shortName: 'Cumulative Date',
+    category: 'Aksi Korporasi',
+    summary: 'The final regular-market trading day to buy and hold shares to qualify for a dividend or corporate action entitlement.',
+    example: 'Holding shares through the close of Cum Date records you as eligible for the cash dividend.',
+  },
+  {
+    id: 'term-ex-date',
+    term: 'Ex Date',
+    shortName: 'Expired Date',
+    category: 'Aksi Korporasi',
+    summary: 'One trading day after Cum Date when new buyers no longer qualify for the current dividend payout.',
+    example: 'Share prices often open lower by roughly the dividend amount on Ex Date morning.',
+  },
+  {
+    id: 'term-stock-split',
+    term: 'Stock Split & Reverse Split',
+    category: 'Aksi Korporasi',
+    summary: 'Stock Split divides shares to make nominal price more affordable and liquid; Reverse Split consolidates shares into a higher price.',
+    example: 'A 1:5 stock split turns 1 lot at Rp 10,000 into 5 lots at Rp 2,000 without changing total value.',
+  },
+  {
+    id: 'term-right-issue',
+    term: 'Right Issue',
+    shortName: 'Pre-Emptive Rights (HMETD)',
+    category: 'Aksi Korporasi',
+    summary: 'Issuance of new shares offering existing shareholders priority rights to subscribe and raise fresh corporate capital.',
+    example: 'Shareholders who do not exercise their rights experience ownership dilution.',
+  },
+  {
+    id: 'term-buyback',
+    term: 'Buyback',
+    shortName: 'Share Repurchase',
+    category: 'Aksi Korporasi',
+    summary: 'A company repurchasing its own shares on the open market when management believes the stock is undervalued.',
+    example: 'Buybacks reduce outstanding share count, potentially lifting EPS and investor confidence.',
+  },
+];

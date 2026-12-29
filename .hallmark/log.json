@@ -1,0 +1,28 @@
+[
+ {
+  "shape": "Marquee Hero",
+  "theme": "almanac",
+  "axes": "mid/grotesk-sans/chromatic-magenta",
+  "hero": "Banner",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "src/App.tsx",
+  "fingerprint": "banner-sheet-rows-ink-index-close",
+  "sections": [
+   "Hero",
+   "Switcher",
+   "Rows",
+   "Band",
+   "Index",
+   "Close",
+   "Footer"
+  ],
+  "signature": "lembar bedah emiten interaktif di atas kertas cetak Almanac dengan kalkulator valuasi dan grafik teknikal seri tunggal magenta",
+  "waived": [],
+  "prompt": "Equity Lab Indonesian retail investor learning platform",
+  "date": "2026-12-29",
+  "mode": "build"
+ }
+]
