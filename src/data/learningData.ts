@@ -48,7 +48,11 @@ export type LessonVisualType =
   | 'indicator-gauge'
   | 'position-shield'
   | 'dca-calendar'
-  | 'thesis-compass';
+  | 'thesis-compass'
+  | 'broker-app-signup'
+  | 'rdn-wallet-topup'
+  | 'first-buy-click'
+  | 'portfolio-withdraw';
 
 export interface LessonItem {
   id: string;
@@ -524,6 +528,68 @@ export const LEARNING_TRACKS: LearningTrack[] = [
       },
     ],
   },
+  {
+    id: 'track-practical-broker-guide',
+    code: 'KELAS 05',
+    level: 'Pemula Praktis',
+    title: 'Praktik Daftar RDN & Cara Beli Saham (Stockbit / Ajaib)',
+    summary: 'Panduan langkah demi langkah dari nol: daftar sekuritas resmi OJK, buka RDN, top-up dana, beli lot pertama, hingga tarik hasil jual.',
+    duration: '4 langkah · 25 mnt',
+    lessons: [
+      {
+        id: 'lesson-choose-broker-docs',
+        title: 'Memilih Aplikasi Sekuritas OJK & Daftar Akun (KYC)',
+        durationMin: 6,
+        visualType: 'broker-app-signup',
+        plainExplanation:
+          'Untuk membeli saham di BEI, kita perlu mendaftar lewat perusahaan sekuritas resmi yang diawasi OJK—contoh aplikasi yang populer dan ramah pemula adalah Stockbit Sekuritas atau Ajaib Sekuritas. Proses daftarnya 100% online lewat HP dalam 5–10 menit: cukup siapkan e-KTP, foto selfie verifikasi, nomor HP/email aktif, dan nomor rekening bank pribadi Anda.',
+        analogyTitle: 'Analogi: Membuka Rekening Bank Digital di HP',
+        storyAnalogy:
+          'Dulu beli saham harus datang ke kantor broker sambil bawa tumpukan formulir kertas. Sekarang persis seperti daftar bank digital: unduh aplikasi Stockbit atau Ajaib dari Play Store/App Store, foto e-KTP, isi profil risiko singkat, tanda tangan digital, lalu tunggu verifikasi otomatis tanpa perlu keluar rumah.',
+        keyPoint: 'Pastikan aplikasi sekuritas pilihan Anda terdaftar resmi di OJK dan anggota bursa BEI.',
+        takeaway: 'Gunakan data asli sesuai e-KTP dan rekening bank atas nama sendiri agar verifikasi RDN langsung disetujui.',
+      },
+      {
+        id: 'lesson-rdn-topup-safety',
+        title: 'Mengenal RDN & Cara Top-Up Dana dengan Aman',
+        durationMin: 6,
+        visualType: 'rdn-wallet-topup',
+        plainExplanation:
+          'Setelah akun disetujui (umumnya 1 hari kerja), Anda otomatis mendapatkan RDN (Rekening Dana Nasabah) di bank partner (seperti Bank Jago, BCA, atau Mandiri) atas nama Anda sendiri. Untuk mulai membeli saham, cukup transfer dana dingin dari m-banking Anda ke nomor rekening RDN tersebut—seperti transfer antar bank biasa.',
+        analogyTitle: 'Analogi: Dompet Pribadi di Brankas Bank Resmi',
+        storyAnalogy:
+          'Bayangkan RDN seperti loker uang pribadi di bank yang kuncinya hanya atas nama Anda. Aplikasi seperti Stockbit atau Ajaib hanyalah "jendela" untuk menekan tombol beli/jual. Bahkan jika aplikasi sedang gangguan, uang Anda tetap aman di bank RDN dan saham Anda tercatat resmi atas nama Anda di KSEI (bisa dicek lewat situs AKSes KSEI).',
+        keyPoint: 'RDN adalah rekening bank atas nama investor sendiri untuk menampung dana beli, hasil jual, dan dividen.',
+        takeaway: 'Mulai top-up dengan dana dingin kecil dulu (misal Rp 100.000 – Rp 500.000) agar terbiasa dengan alur aplikasi.',
+      },
+      {
+        id: 'lesson-first-buy-order',
+        title: 'Langkah Membeli Saham Pertama (Lot, Order Book & Match)',
+        durationMin: 7,
+        visualType: 'first-buy-click',
+        plainExplanation:
+          'Di aplikasi Stockbit atau Ajaib: (1) Ketik kode 4 huruf saham di kolom pencarian, (2) Perhatikan harga pasar & papan Order Book (Bid/Ask), (3) Tekan tombol Beli/Buy, (4) Masukkan harga beli (Limit Order) dan jumlah Lot (1 lot = 100 lembar), (5) Cek estimasi biaya broker (~0,15%), lalu konfirmasi. Jika harga cocok dengan penjual, status pesanan berubah dari Open menjadi Match!',
+        analogyTitle: 'Analogi: Checkout Belanja di Marketplace',
+        storyAnalogy:
+          'Membeli saham di aplikasi semudah belanja online: pilih produknya (kode emiten), tentukan jumlahnya (minimal 1 lot), cek total harga plus biaya admin kecil (broker fee), lalu klik konfirmasi. Kalau harga Anda sama dengan harga jual terendah (Ask/HAKA), transaksi langsung berhasil (Match) dalam hitungan detik!',
+        keyPoint: 'Pembelian minimal 1 lot (100 lembar) dilakukan pada jam bursa BEI (Senin–Jumat, 09.00–15.49 WIB).',
+        takeaway: 'Untuk transaksi pertama, praktikkan membeli 1 lot saham Blue Chip likuid agar langsung merasakan alur Match.',
+      },
+      {
+        id: 'lesson-monitor-sell-withdraw',
+        title: 'Cek Portofolio, Jual Saham & Tarik Dana (Aturan T+2)',
+        durationMin: 6,
+        visualType: 'portfolio-withdraw',
+        plainExplanation:
+          'Saham yang sudah Match langsung muncul di tab Portfolio lengkap dengan harga beli rata-rata dan Unrealized P&L (untung/rugi berjalan). Kapan pun Anda ingin menjual, klik sahamnya lalu tekan Jual/Sell. Dana hasil penjualan akan masuk ke RDN secara penuh dalam 2 hari bursa (T+2) dan bisa langsung ditarik (Withdraw) ke rekening bank pribadi Anda.',
+        analogyTitle: 'Analogi: Dana Penjualan E-Commerce Cair ke Rekening',
+        storyAnalogy:
+          'Saat Anda menjual barang di marketplace, uangnya tidak langsung pindah ke rekening bank detik itu juga melainkan melalui proses penyelesaian resmi dulu. Di BEI, siklus penyelesaian resminya adalah T+2 (2 hari kerja bursa)—setelah cair ke RDN, dana bebas Anda tarik kapan saja.',
+        keyPoint: 'Hasil penjualan saham diselesaikan dalam T+2 (2 hari bursa) sebelum bisa ditarik ke rekening bank pribadi.',
+        takeaway: 'Selalu pisahkan dana kebutuhan mendesak agar Anda tidak terpaksa menjual saham saat pasar sedang merah.',
+      },
+    ],
+  },
 ];
 
 export const GLOSSARY_TERMS: GlossaryTerm[] = [
@@ -538,12 +604,83 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     riskTag: 'Populer Pemula',
   },
   {
+    id: 'term-bei-idx',
+    term: 'BEI (IDX)',
+    shortName: 'Bursa Efek Indonesia / Indonesia Stock Exchange',
+    category: 'Dasar & Pasar',
+    summary: 'Lembaga resmi penyelenggara dan penyedia sistem perdagangan saham, obligasi, dan derivatif di Indonesia yang diawasi OJK.',
+    example: 'Seluruh transaksi jual-beli saham perusahaan terbuka di Indonesia berlangsung melalui sistem perdagangan BEI (IDX).',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-emiten',
+    term: 'Emiten',
+    shortName: 'Perusahaan Terbuka (Tbk)',
+    category: 'Dasar & Pasar',
+    summary: 'Perusahaan atau pihak yang menerbitkan dan menawarkan saham atau obligasi kepada publik melalui pasar modal untuk menghimpun dana.',
+    example: 'Setelah resmi IPO di BEI, perusahaan berubah status menjadi emiten dengan akhiran Tbk di belakang namanya.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-sekuritas',
+    term: 'Sekuritas',
+    shortName: 'Perusahaan Efek',
+    category: 'Dasar & Pasar',
+    summary: 'Perusahaan berizin OJK yang menyediakan aplikasi trading, pembukaan RDN, riset pasar, dan akses resmi bagi investor untuk bertransaksi di BEI.',
+    example: 'Investor ritel tidak bisa membeli saham langsung ke BEI, melainkan harus mendaftar terlebih dahulu di perusahaan sekuritas resmi.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-pialang',
+    term: 'Pialang (Broker)',
+    shortName: 'Perantara Pedagang Efek',
+    category: 'Dasar & Pasar',
+    summary: 'Pihak perantara yang mengeksekusi pesanan beli dan jual saham milik investor di bursa, dan memperoleh imbalan berupa biaya transaksi (broker fee).',
+    example: 'Setiap kali order beli atau jual Anda match di aplikasi, pialang mengenakan biaya transaksi kecil sekitar 0,15%–0,25%.',
+  },
+  {
+    id: 'term-ritel',
+    term: 'Investor Ritel',
+    shortName: 'Retail Investor / Investor Individu',
+    category: 'Dasar & Pasar',
+    summary: 'Investor perorangan yang berinvestasi atau trading saham menggunakan modal pribadi, berbeda dengan investor institusi seperti dana pensiun atau manajer investasi.',
+    example: 'Sebagian besar pengguna aplikasi sekuritas di Indonesia merupakan investor ritel yang membeli saham mulai dari 1 lot.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-fca',
+    term: 'FCA',
+    shortName: 'Full Call Auction (Papan Pemantauan Khusus)',
+    category: 'Dasar & Pasar',
+    summary: 'Mekanisme perdagangan lelang berkala di Papan Pemantauan Khusus BEI (notasi X) di mana order dikumpulkan lalu dicocokkan pada sesi tertentu tanpa transaksi terus-menerus.',
+    example: 'Saham yang masuk papan FCA biasanya memiliki likuiditas rendah atau kondisi khusus, serta batas auto rejection harian yang berbeda (Rp 1–Rp 10 atau ±10%).',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-notasi-khusus',
+    term: 'Notasi Khusus',
+    shortName: 'Tanda Peringatan BEI (X, E, L, M, dll.)',
+    category: 'Dasar & Pasar',
+    summary: 'Kode huruf di belakang ticker saham yang diberikan BEI sebagai pengingat cepat kondisi tertentu emiten, seperti ekuitas negatif (E), telat lapor keuangan (L), atau masuk papan pemantauan khusus (X).',
+    example: 'Sebelum membeli saham, selalu cek apakah ada huruf Notasi Khusus di sebelah kode emiten agar memahami risikonya.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
     id: 'term-bull-market',
     term: 'Bull Market',
     shortName: 'Pasar Bullish',
     category: 'Dasar & Pasar',
     summary: 'Kondisi pasar ketika harga saham cenderung naik secara berkelanjutan (umumnya >20% dari titik terendah) didorong optimisme ekonomi.',
     example: 'Saat Bull Market, aliran dana asing deras masuk dan mayoritas saham berkapitalisasi besar mencetak rekor tertinggi baru.',
+    riskTag: 'Populer Pemula',
+  },
+  {
+    id: 'term-ath',
+    term: 'ATH',
+    shortName: 'All-Time High (Harga Tertinggi Sepanjang Masa)',
+    category: 'Dasar & Pasar',
+    summary: 'Level harga tertinggi yang pernah dicapai oleh suatu saham atau indeks sejak pertama kali tercatat di bursa.',
+    example: 'Saham perbankan unggulan yang menembus ATH dengan volume besar menandakan tidak ada lagi penjual nyangkut di atas harga tersebut (blue sky territory).',
     riskTag: 'Populer Pemula',
   },
   {
@@ -668,12 +805,21 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     riskTag: 'Strategi',
   },
   {
-    id: 'term-suspend',
-    term: 'Suspend & UMA',
-    shortName: 'Penghentian Sementara',
+    id: 'term-uma',
+    term: 'UMA',
+    shortName: 'Unusual Market Activity',
     category: 'Dasar & Pasar',
-    summary: 'UMA adalah peringatan pergerakan harga tak wajar; Suspend adalah penghentian perdagangan sementara oleh BEI untuk melindungi investor.',
-    example: 'Saham yang melonjak ratusan persen tanpa alasan fundamental jelas sering masuk radar UMA hingga disuspend.',
+    summary: 'Peringatan resmi dari BEI ketika suatu saham mengalami lonjakan atau penurunan harga maupun aktivitas transaksi yang tidak wajar dibanding biasanya.',
+    example: 'Pengumuman UMA bukan berarti saham pasti melanggar aturan, tetapi menjadi sinyal bagi investor untuk lebih berhati-hati dan mengecek keterbukaan informasi.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-suspend',
+    term: 'Suspend',
+    shortName: 'Penghentian Perdagangan Sementara',
+    category: 'Dasar & Pasar',
+    summary: 'Penghentian sementara transaksi suatu saham oleh BEI dalam rangka cooling down akibat pergerakan harga ekstrem atau karena emiten belum memenuhi kewajiban bursa.',
+    example: 'Selama saham disuspend, investor tidak dapat membeli maupun menjual saham tersebut di pasar reguler hingga suspensi dibuka kembali.',
     riskTag: 'Waspada Risiko',
   },
 
@@ -799,6 +945,23 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     example: 'Leverage ibarat pedang bermata dua: memperbesar keuntungan saat harga naik, tetapi juga melipatgandakan kerugian saat harga turun.',
     riskTag: 'Waspada Risiko',
   },
+  {
+    id: 'term-margin',
+    term: 'Margin',
+    shortName: 'Fasilitas Pembiayaan / Akun Margin',
+    category: 'Order & Transaksi',
+    summary: 'Fasilitas pinjaman dana berbunga dari sekuritas untuk membeli saham tertentu dengan menjaminkan kas dan portofolio saham milik nasabah.',
+    example: 'Jika nilai jaminan turun tajam, sekuritas akan mengirim Margin Call dan dapat melakukan penjualan paksa (forced sell).',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-pasar-nego',
+    term: 'Pasar Nego',
+    shortName: 'Pasar Negosiasi (NG)',
+    category: 'Order & Transaksi',
+    summary: 'Papan transaksi di BEI tempat pembeli dan penjual menyepakati harga serta jumlah saham secara langsung (tawar-menawar pribadi) melalui broker di luar papan reguler.',
+    example: 'Pasar Nego sering dipakai untuk transaksi blok bernilai besar (crossing), transaksi di bawah 1 lot (odd lot), atau jual-beli di luar batas ARA/ARB reguler.',
+  },
 
   // --- ISTILAH RETAIL & BURSA ---
   {
@@ -846,6 +1009,41 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     example: 'Analis aliran dana memantau broker summary untuk melihat apakah pihak bermodal besar sedang akumulasi atau distribusi.',
   },
   {
+    id: 'term-bandarmology',
+    term: 'Bandarmology',
+    shortName: 'Analisis Aliran Dana / Broker Summary',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Metode analisis populer di pasar modal Indonesia yang mempelajari perpindahan kepemilikan saham antara pemodal besar (akumulasi/distribusi) dan ritel lewat data broker summary.',
+    example: 'Pelaku bandarmology mencari saham yang sedang diakumulasi secara konsisten oleh beberapa broker besar saat harga masih tenang.',
+    riskTag: 'Strategi',
+  },
+  {
+    id: 'term-insider',
+    term: 'Insider (Insider Trading)',
+    shortName: 'Transaksi Orang Dalam',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Orang dalam perusahaan (direksi, komisaris, pengendali) yang memiliki informasi material belum dipublikasikan; memanfaatkannya untuk keuntungan pribadi (insider trading) adalah tindakan ilegal.',
+    example: 'Transaksi legal oleh direksi atau pemegang saham >5% wajib dilaporkan secara terbuka kepada OJK dan BEI melalui keterbukaan informasi.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-whale',
+    term: 'Whale',
+    shortName: 'Pemodal Raksasa (Paus)',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Individu super kaya, dana pensiun, atau institusi besar dengan modal sangat masif yang sekali masuk atau keluar dapat menggerakkan harga pasar secara signifikan.',
+    example: 'Aksi beli masif dari Whale pada saham tertentu sering terlihat dari lonjakan transaksi bernilai puluhan miliar dalam waktu singkat.',
+  },
+  {
+    id: 'term-spekulasi',
+    term: 'Spekulasi',
+    shortName: 'Speculation',
+    category: 'Istilah Retail & Bursa',
+    summary: 'Membeli saham dengan harapan meraih keuntungan cepat dari fluktuasi harga jangka pendek tanpa dasar analisis fundamental yang kuat, disertai risiko rugi tinggi.',
+    example: 'Membeli saham yang baru naik ratusan persen hanya karena rumor media sosial termasuk tindakan spekulasi, bukan investasi.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
     id: 'term-nyangkut',
     term: 'Nyangkut',
     shortName: 'Floating Loss Dalam',
@@ -883,10 +1081,10 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     id: 'term-hsc',
     term: 'HSC',
-    shortName: 'Hold Sampai Cuan',
-    category: 'Istilah Retail & Bursa',
-    summary: 'Istilah populer trader ritel untuk sikap menahan saham yang sedang merugi hingga suatu saat kembali untung tanpa mau melakukan Cut Loss.',
-    example: 'HSC pada saham gorengan tanpa fundamental jelas sangat berisiko membuat modal terkunci bertahun-tahun atau berakhir delisting.',
+    shortName: 'High Shareholding Concentration',
+    category: 'Dasar & Pasar',
+    summary: 'Kondisi ketika mayoritas saham beredar suatu emiten terkonsentrasi di tangan segelintir pemegang saham tertentu sehingga porsi saham beredar bebas di publik (free float efektif) sangat kecil.',
+    example: 'Saham dengan HSC tinggi sangat rawan bergejolak ekstrem meski volume transaksi kecil karena suplai saham di pasar sangat terbatas.',
     riskTag: 'Waspada Risiko',
   },
   {
@@ -1084,10 +1282,29 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'term-stock-split',
-    term: 'Stock Split & Reverse Split',
+    term: 'Stock Split',
+    shortName: 'Pemecahan Saham',
     category: 'Aksi Korporasi',
-    summary: 'Stock Split memecah harga saham agar lebih terjangkau dan likuid; Reverse Split menggabungkan lembar saham agar harga per lembar lebih tinggi.',
-    example: 'Stock split 1:5 mengubah 1 lot seharga Rp 10.000 menjadi 5 lot seharga Rp 2.000 tanpa mengubah total nilai investasi.',
+    summary: 'Aksi memecah nilai nominal saham agar harga per lembar lebih terjangkau dan likuiditas meningkat tanpa mengubah total nilai investasi pemegang saham.',
+    example: 'Stock split 1:5 mengubah 1 lot seharga Rp 10.000 menjadi 5 lot seharga Rp 2.000.',
+  },
+  {
+    id: 'term-reverse-split',
+    term: 'Reverse Split',
+    shortName: 'Penggabungan Saham',
+    category: 'Aksi Korporasi',
+    summary: 'Kebalikan dari Stock Split: menggabungkan beberapa lembar saham menjadi satu lembar sehingga jumlah lembar berkurang dan harga per lembar menjadi lebih tinggi.',
+    example: 'Reverse split 10:1 mengubah 10 lot saham Rp 50 menjadi 1 lot saham Rp 500; sering dilakukan emiten berharga sangat rendah agar kembali likuid.',
+    riskTag: 'Waspada Risiko',
+  },
+  {
+    id: 'term-rups',
+    term: 'RUPS',
+    shortName: 'Rapat Umum Pemegang Saham',
+    category: 'Aksi Korporasi',
+    summary: 'Forum pengambilan keputusan tertinggi dalam perusahaan terbuka untuk mengesahkan laporan tahunan, menentukan pembagian dividen, memilih direksi/komisaris, dan menyetujui aksi korporasi.',
+    example: 'Besaran dividen tunai per lembar saham baru resmi diputuskan dan diumumkan setelah mendapat persetujuan dalam RUPS Tahunan.',
+    riskTag: 'Populer Pemula',
   },
   {
     id: 'term-right-issue',

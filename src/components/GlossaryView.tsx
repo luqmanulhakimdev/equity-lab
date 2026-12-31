@@ -1,10 +1,19 @@
 import { useMemo, useState, type CSSProperties } from 'react';
-import { AlertTriangle, Library, Search, Sparkles } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  LayoutGrid,
+  Library,
+  List,
+  Search,
+  Sparkles,
+} from 'lucide-react';
 import type { GlossaryCategory } from '../data/learningData';
 import { getLocalizedData } from '../data/localizedData';
 import { useLocale } from '../i18n/LocaleContext';
 import { getUiStrings } from '../i18n/uiStrings';
 import { useScrollPopReveal } from '../hooks/useMotion';
+import { GlossaryDetailModal } from './GlossaryDetailModal';
 
 const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
   'Semua',
@@ -23,6 +32,8 @@ export function GlossaryView() {
 
   const [activeCategory, setActiveCategory] = useState<GlossaryCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTermId, setSelectedTermId] = useState<string | null>(null);
+  const [layoutMode, setLayoutMode] = useState<'grid' | 'list'>('grid');
 
   const filteredTerms = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -38,7 +49,12 @@ export function GlossaryView() {
     });
   }, [activeCategory, searchQuery, glossaryTerms]);
 
-  useScrollPopReveal(`glossary-${activeCategory}-${searchQuery}-${locale}`);
+  const selectedIndex = selectedTermId
+    ? filteredTerms.findIndex((item) => item.id === selectedTermId)
+    : -1;
+  const activeTerm = selectedIndex >= 0 ? filteredTerms[selectedIndex] : null;
+
+  useScrollPopReveal(`glossary-${activeCategory}-${searchQuery}-${layoutMode}-${locale}`);
 
   return (
     <div id="view-glossary" className="view-stack">
@@ -100,21 +116,67 @@ export function GlossaryView() {
         </div>
       </section>
 
-      <div id="glossary-results-meta" style={{ fontSize: '13.5px', color: 'var(--color-muted)', marginTop: '-24px' }}>
-        {ui.showingPrefix}{' '}
-        <strong style={{ color: 'var(--color-ink)' }}>{filteredTerms.length}</strong> {ui.ofPrefix}{' '}
-        {glossaryTerms.length} {ui.termsSuffix}
+      <div id="glossary-results-meta" className="glossary-meta-bar">
+        <div style={{ fontSize: '13.5px', color: 'var(--color-muted)' }}>
+          {ui.showingPrefix}{' '}
+          <strong style={{ color: 'var(--color-ink)' }}>{filteredTerms.length}</strong> {ui.ofPrefix}{' '}
+          {glossaryTerms.length} {ui.termsSuffix}
+        </div>
+
+        <div
+          id="glossary-layout-toggle"
+          className="glossary-layout-toggle"
+          role="group"
+          aria-label={ui.viewLabel}
+        >
+          <span className="glossary-layout-toggle__label">{ui.viewLabel}</span>
+          <button
+            id="btn-glossary-layout-grid"
+            type="button"
+            className={`layout-icon-btn ${layoutMode === 'grid' ? 'is-active' : ''}`}
+            aria-pressed={layoutMode === 'grid'}
+            aria-label={ui.viewGridAria}
+            title={ui.viewGridAria}
+            onClick={() => setLayoutMode('grid')}
+          >
+            <LayoutGrid size={17} aria-hidden="true" />
+          </button>
+          <button
+            id="btn-glossary-layout-list"
+            type="button"
+            className={`layout-icon-btn ${layoutMode === 'list' ? 'is-active' : ''}`}
+            aria-pressed={layoutMode === 'list'}
+            aria-label={ui.viewListAria}
+            title={ui.viewListAria}
+            onClick={() => setLayoutMode('list')}
+          >
+            <List size={17} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {filteredTerms.length > 0 ? (
-        <section id="glossary-term-directory" className="glossary-grid" aria-label={ui.eyebrow}>
+        <section
+          id="glossary-term-directory"
+          className={`glossary-grid ${layoutMode === 'list' ? 'glossary-grid--list' : ''}`}
+          aria-label={ui.eyebrow}
+        >
           {filteredTerms.map((item, idx) => (
             <article
               id={item.id}
               key={item.id}
-              className="term-card"
+              role="button"
+              tabIndex={0}
+              className={`term-card term-card--clickable ${layoutMode === 'list' ? 'term-card--list' : ''}`}
               data-reveal="pop"
               style={{ '--reveal-delay': `${Math.min((idx % 6) * 45, 225)}ms` } as CSSProperties}
+              onClick={() => setSelectedTermId(item.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedTermId(item.id);
+                }
+              }}
             >
               <div className="term-card__head">
                 <div>
@@ -146,6 +208,18 @@ export function GlossaryView() {
                 <strong>{ui.examplePrefix}</strong>
                 {item.example}
               </div>
+
+              <button
+                type="button"
+                className="term-card__cue"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedTermId(item.id);
+                }}
+              >
+                <span>{ui.cardOpenCue}</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </button>
             </article>
           ))}
         </section>
@@ -166,6 +240,26 @@ export function GlossaryView() {
             {ui.resetBtn}
           </button>
         </div>
+      )}
+
+      {activeTerm && (
+        <GlossaryDetailModal
+          term={activeTerm}
+          locale={locale}
+          hasPrev={selectedIndex > 0}
+          hasNext={selectedIndex < filteredTerms.length - 1}
+          onClose={() => setSelectedTermId(null)}
+          onPrev={() => {
+            if (selectedIndex > 0) {
+              setSelectedTermId(filteredTerms[selectedIndex - 1].id);
+            }
+          }}
+          onNext={() => {
+            if (selectedIndex < filteredTerms.length - 1) {
+              setSelectedTermId(filteredTerms[selectedIndex + 1].id);
+            }
+          }}
+        />
       )}
     </div>
   );

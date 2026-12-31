@@ -1,6 +1,8 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
+  Award,
   BookOpen,
   Briefcase,
   Calculator,
@@ -8,6 +10,7 @@ import {
   Coins,
   Compass,
   Library,
+  Quote,
   ShieldCheck,
   Sparkles,
   TrendingUp,
@@ -15,6 +18,7 @@ import {
 import { useLocale } from '../i18n/LocaleContext';
 import { getUiStrings } from '../i18n/uiStrings';
 import { getLocalizedData } from '../data/localizedData';
+import { getInvestorLegends } from '../data/legendsData';
 import { EquityLabLogo } from './EquityLabLogo';
 import { IhsgChartWidget } from './IhsgChartWidget';
 
@@ -49,10 +53,37 @@ export function DashboardView({
   const { locale } = useLocale();
   const ui = getUiStrings(locale).dashboard;
   const data = getLocalizedData(locale);
+  const legends = getInvestorLegends(locale);
+  const assetBase = import.meta.env.BASE_URL || '/';
 
   const [monthlyDeposit, setMonthlyDeposit] = useState<number>(1000000);
   const [investmentYears, setInvestmentYears] = useState<number>(10);
   const [expectedAnnualReturn, setExpectedAnnualReturn] = useState<number>(10);
+  const [activeLegendIdx, setActiveLegendIdx] = useState<number>(0);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const handlePrevLegend = () => {
+    setActiveLegendIdx((prev) => (prev > 0 ? prev - 1 : legends.length - 1));
+  };
+
+  const handleNextLegend = () => {
+    setActiveLegendIdx((prev) => (prev < legends.length - 1 ? prev + 1 : 0));
+  };
+
+  const handleSliderTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleSliderTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const delta = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(delta) > 45) {
+      if (delta < 0) handleNextLegend();
+      else handlePrevLegend();
+    }
+  };
 
   const simulation = useMemo(() => {
     const totalPrincipal = monthlyDeposit * investmentYears * 12;
@@ -460,6 +491,125 @@ export function DashboardView({
               <div className="roadmap-card__hint">{step.actionHint}</div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* 5.5 Section: Inspiring Stories of Legendary Investors (Cartoon Portraits) */}
+      <section
+        id="investor-legends-section"
+        className="landing-section"
+        aria-labelledby="investor-legends-heading"
+      >
+        <div className="landing-section-head" data-reveal="pop">
+          <div className="section-eyebrow">
+            <Award size={14} aria-hidden="true" />
+            <span>{ui.legendsEyebrow}</span>
+          </div>
+          <h2 id="investor-legends-heading" className="landing-section-title">
+            {ui.legendsTitle}
+          </h2>
+          <p className="landing-section-desc">{ui.legendsDesc}</p>
+        </div>
+
+        <div id="investor-legends-slider-shell" className="legends-slider-shell" data-reveal="pop">
+          <div className="legends-slider-controls">
+            <div className="legends-slider-dots" role="tablist" aria-label="Investor legends slider">
+              {legends.map((legend, idx) => (
+                <button
+                  id={`btn-legend-dot-${idx + 1}`}
+                  key={legend.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLegendIdx === idx}
+                  aria-label={legend.name}
+                  className={`legends-dot ${activeLegendIdx === idx ? 'is-active' : ''}`}
+                  onClick={() => setActiveLegendIdx(idx)}
+                />
+              ))}
+            </div>
+
+            <div className="legends-slider-arrows">
+              <span className="pill pill--neutral mono">
+                {activeLegendIdx + 1} / {legends.length}
+              </span>
+              <button
+                id="btn-legends-prev"
+                type="button"
+                className="legends-arrow-btn"
+                aria-label="Previous legend"
+                onClick={handlePrevLegend}
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+              </button>
+              <button
+                id="btn-legends-next"
+                type="button"
+                className="legends-arrow-btn"
+                aria-label="Next legend"
+                onClick={handleNextLegend}
+              >
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="investor-legends-viewport"
+            className="legends-slider-viewport"
+            onTouchStart={handleSliderTouchStart}
+            onTouchEnd={handleSliderTouchEnd}
+          >
+            <div
+              id="investor-legends-grid"
+              className="legends-slider-track"
+              style={{ transform: `translate3d(-${activeLegendIdx * 100}%, 0, 0)` }}
+            >
+              {legends.map((legend) => (
+                <div key={legend.id} className="legends-slide">
+                  <article id={legend.id} className="legend-card legend-card--spotlight">
+                    <div
+                      className="legend-spotlight-media"
+                      style={{ background: legend.accentBg }}
+                    >
+                      <img
+                        src={`${assetBase}assets/legends/${legend.avatarFile}`}
+                        alt={legend.name}
+                        className="legend-avatar-img"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    <div className="legend-spotlight-right">
+                      <div className="legend-card__badges">
+                        <span className="pill pill--primary">{legend.styleTag}</span>
+                        <span className="pill pill--neutral mono">{legend.era}</span>
+                      </div>
+
+                      <div>
+                        <h3 className="legend-card__name">{legend.name}</h3>
+                        <p className="legend-card__nick">{legend.nickname}</p>
+                      </div>
+
+                      <div className="legend-card__story">
+                        <h4 className="legend-card__story-title">{legend.storyTitle}</h4>
+                        <p className="legend-card__story-text">{legend.story}</p>
+                      </div>
+
+                      <blockquote className="legend-card__quote">
+                        <Quote size={15} className="legend-quote-icon" aria-hidden="true" />
+                        <span>{legend.quote}</span>
+                      </blockquote>
+
+                      <div className="legend-card__takeaway">
+                        <strong>{ui.legendLessonPrefix}</strong>
+                        {legend.takeaway}
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

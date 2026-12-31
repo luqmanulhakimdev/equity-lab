@@ -123,13 +123,13 @@ export function MethodsView({ selectedMethodSlug, onSelectMethod }: MethodsViewP
           <div id={`method-procons-${activeMethod.slug}`} className="procons-grid">
             <div className="procons-box procons-box--pros">
               <h2 className="procons-box__title procons-box__title--pros">
-                <ThumbsUp size={15} aria-hidden="true" />
+                <ThumbsUp size={18} aria-hidden="true" />
                 <span>{ui.prosTitle}</span>
               </h2>
               <ul className="method-bullet-list">
                 {activeMethod.pros.map((pro) => (
                   <li key={pro}>
-                    <CheckCircle2 size={14} className="bullet-icon--pros" aria-hidden="true" />
+                    <CheckCircle2 size={17} className="bullet-icon--pros" aria-hidden="true" />
                     <span>{pro}</span>
                   </li>
                 ))}
@@ -138,13 +138,13 @@ export function MethodsView({ selectedMethodSlug, onSelectMethod }: MethodsViewP
 
             <div className="procons-box procons-box--cons">
               <h2 className="procons-box__title procons-box__title--cons">
-                <ThumbsDown size={15} aria-hidden="true" />
+                <ThumbsDown size={18} aria-hidden="true" />
                 <span>{ui.consTitle}</span>
               </h2>
               <ul className="method-bullet-list">
                 {activeMethod.cons.map((con) => (
                   <li key={con}>
-                    <AlertCircle size={14} className="bullet-icon--cons" aria-hidden="true" />
+                    <AlertCircle size={17} className="bullet-icon--cons" aria-hidden="true" />
                     <span>{con}</span>
                   </li>
                 ))}
@@ -156,13 +156,13 @@ export function MethodsView({ selectedMethodSlug, onSelectMethod }: MethodsViewP
           <div className="method-bottom-grid">
             <div id={`method-tips-${activeMethod.slug}`} className="method-tips-box">
               <h2 className="method-subhead">
-                <Lightbulb size={16} color="#d97706" aria-hidden="true" />
+                <Lightbulb size={18} color="#d97706" aria-hidden="true" />
                 <span>{ui.tipsTitle}</span>
               </h2>
               <ul className="method-tips-list">
                 {activeMethod.tips.map((tip) => (
                   <li key={tip}>
-                    <Sparkles size={13} className="tip-bullet-icon" aria-hidden="true" />
+                    <Sparkles size={16} className="tip-bullet-icon" aria-hidden="true" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -172,7 +172,7 @@ export function MethodsView({ selectedMethodSlug, onSelectMethod }: MethodsViewP
             <div id={`method-example-${activeMethod.slug}`} className="method-example-box">
               <div className="method-example-box__head">
                 <h2 className="method-subhead">
-                  <PlayCircle size={16} color="#4f46e5" aria-hidden="true" />
+                  <PlayCircle size={18} color="#4f46e5" aria-hidden="true" />
                   <span>
                     {ui.examplePrefix} {activeMethod.example.scenarioTitle}
                   </span>
@@ -183,7 +183,7 @@ export function MethodsView({ selectedMethodSlug, onSelectMethod }: MethodsViewP
               </div>
               <p className="method-example-box__text">{activeMethod.example.walkthrough}</p>
               <div className="method-example-box__outcome">
-                <strong>{ui.lessonPrefix}</strong>
+                <strong>{ui.lessonPrefix}</strong>{' '}
                 {activeMethod.example.outcomeNote}
               </div>
             </div>

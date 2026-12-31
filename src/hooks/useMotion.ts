@@ -46,7 +46,9 @@ export function useScrollPopReveal(dependencyKey: string) {
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      nodes.forEach((node) => node.classList.add('is-visible'));
+      nodes.forEach((node) => {
+        node.dataset.revealed = 'true';
+      });
       return;
     }
 
@@ -54,7 +56,7 @@ export function useScrollPopReveal(dependencyKey: string) {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            (entry.target as HTMLElement).dataset.revealed = 'true';
             observer.unobserve(entry.target);
           }
         });
@@ -68,7 +70,7 @@ export function useScrollPopReveal(dependencyKey: string) {
     nodes.forEach((node) => {
       const rect = node.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.96) {
-        node.classList.add('is-visible');
+        node.dataset.revealed = 'true';
       } else {
         observer.observe(node);
       }

@@ -21,7 +21,7 @@ Live Demo: **https://luqmanulhakimdev.github.io/equity-lab/**
 - **Beginner Interpretation Guide**: Concise guidance on evaluating liquidity and avoiding FOMO traps when reading daily movers.
 
 ### 3. Structured Curriculum (`/curriculum` & `/curriculum/:trackId`)
-- **Course Catalog → Interactive Step-by-Step Detail**: Four structured courses (*Stock Foundations & IDX Mechanics*, *Fundamental Analysis & Financial Statements*, *Technical Analysis & Trend Structure*, *Risk Management & Market Psychology*).
+- **Course Catalog → Interactive Step-by-Step Detail**: Five structured courses (*Stock Foundations & IDX Mechanics*, *Fundamental Analysis & Financial Statements*, *Technical Analysis & Trend Structure*, *Risk Management & Market Psychology*, and *Hands-On RDN Signup & Buying Stocks with Stockbit / Ajaib*).
 - **Everyday Language, Stories & Analogies**: Every lesson includes plain-language explanations, relatable real-world analogies, and custom animated SVG illustrations.
 - **Persistent Progress Tracking**: Curriculum progress is displayed exclusively on the Curriculum page and persisted locally via `localStorage`.
 
@@ -44,7 +44,7 @@ Organized into two distinct pillars, each opening a dedicated detail page comple
 - **IDX Mechanics**: Lot sizing, trading sessions, `T+2` settlement, `Cum/Ex Date` rules, and `ARA/ARB` limits.
 
 ### 6. Capital Market Glossary (`/glossary`)
-- **68 Comprehensive Terms** with real-time search, 6 category filters (*Basics & Market*, *Orders & Execution*, *Retail & Slang*, *Fundamental*, *Technical*, *Corporate Actions*), and risk/strategy badges.
+- **85 Comprehensive Terms** with real-time search, 6 category filters (*Basics & Market*, *Orders & Execution*, *Retail & Slang*, *Fundamental*, *Technical*, *Corporate Actions*), and risk/strategy badges.
 - Covers both official exchange terminology and everyday Indonesian retail lingo (`IHSG`, `Bull/Bear Market`, `IPO`, `HAKA`, `HAKI`, `Saham Konglo`, `Saham Gorengan`, `HSC`, `Warrant`, `Porto`, `P&L`, `Match`, `Pending`, `Active Order`, `GTC`, `GFD`, `Amend`, `Stop Loss`, `Take Profit`, `Leverage`, `Day Trade`, `Trading Limit`, `Bid`, `Ask`, `Freq`, `DCA`, `Compounding Interest`, and more).
 
 ### 7. Full Bilingual Support (`ID | EN`) & Persistent URL Routing
@@ -80,7 +80,7 @@ equity-lab/
 │   │   ├── CurriculumView.tsx            # Course catalog & interactive step-by-step view
 │   │   ├── DashboardView.tsx             # Landing page dashboard & compounding simulator
 │   │   ├── EquityLabLogo.tsx             # Theme-aligned brand logo component
-│   │   ├── GlossaryView.tsx              # 68-term searchable market glossary
+│   │   ├── GlossaryView.tsx              # 85-term searchable market glossary
 │   │   ├── IhsgChartWidget.tsx           # Live TradingView IHSG chart widget
 │   │   ├── LessonVisualIllustration.tsx  # 12 animated contextual SVG illustrations
 │   │   ├── MarketMoversView.tsx          # Live IDX Hotlists & Stock Screener page
